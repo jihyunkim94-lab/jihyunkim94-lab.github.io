@@ -92,16 +92,31 @@ body { font-weight: 400; letter-spacing: -0.005em; }
   padding-top: 1.2rem;
   padding-bottom: 1.2rem;   /* 마진과 달리 합쳐지지 않아 간격이 확실히 확보된다 */
 }
-/* ===== Publications 항목 ===== */
+/* ===== Publications 항목 (A안: 배지 제거 + 왼쪽 정렬, 글씨 한 단계 축소) ===== */
+.publications .abbr { display: none !important; }
+.publications ol.bibliography { padding-left: 0 !important; margin-left: 0 !important; }
+.publications ol.bibliography > li {
+  list-style: none;
+  padding-left: 0 !important;
+  margin-bottom: 1.15rem;
+}
+.publications ol.bibliography > li .row { margin-left: 0 !important; margin-right: 0 !important; }
+.publications ol.bibliography > li .row > div:not(.abbr) {
+  flex: 1 1 auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
 .publications .title {
-  font-size: 1rem !important;
-  font-weight: 700 !important;
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
   letter-spacing: -0.015em;
   line-height: 1.4;
 }
 .publications .author,
 .publications .periodical {
-  font-size: 0.82rem !important;
+  font-size: 0.78rem !important;
   line-height: 1.45;
   font-weight: 400 !important;
 }
@@ -213,33 +228,9 @@ html[data-theme="dark"] .publications .author strong { color: #86CFDA !important
   .kimlab-text p { font-size: 0.89rem; }
   .news table th, .news table td, .news p, .news li { font-size: 0.8rem !important; }
   .news table th { width: 108px !important; padding-right: 0.7rem !important; }
-  .publications .title { font-size: 0.94rem !important; }
-  .publications .author, .publications .periodical { font-size: 0.78rem !important; }
+  .publications .title { font-size: 0.9rem !important; }
+  .publications .author, .publications .periodical { font-size: 0.75rem !important; }
   .pub-note { font-size: 0.73rem; }
-}
-
-/* ===== 모바일 ② : 저널 약어 배지를 내용에 맞는 크기로 ===== */
-@media (max-width: 576px) {
-  .publications ol.bibliography > li .abbr {
-    height: auto !important;
-    text-align: left !important;
-    margin-bottom: 0.4rem !important;
-  }
-  .publications ol.bibliography > li .abbr abbr,
-  .publications ol.bibliography > li .abbr .badge,
-  .publications abbr.badge,
-  .publications .badge {
-    display: inline-block !important;
-    width: auto !important;
-    max-width: max-content !important;
-    font-size: 0.62rem !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.01em !important;
-    padding: 0.2rem 0.5rem !important;
-    line-height: 1.25 !important;
-    border-radius: 4px !important;
-    white-space: nowrap;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
