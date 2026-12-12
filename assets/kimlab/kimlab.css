@@ -241,6 +241,22 @@ article > h2 a:hover { opacity: 0.5; }
 }
 .publications .periodical strong { font-weight: 600; color: var(--k-text) !important; }
 .publications .links:empty { display: none; }
+/* 표지 논문 표시 (Cover) — 제목 끝에 붙는 작은 알약 모양
+   어느 논문에 붙일지는 about.md / publications.md 의 COVERS 목록에서 지정 */
+.pub-cover {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--k-text);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.5;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+  color: var(--k-text);
+}
 
 /* † / * 범례 */
 .pub-note {
