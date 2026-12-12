@@ -4387,6 +4387,22 @@
 
 <script>
 (function () {
+  // 표지 논문(Cover) 표시 — papers.bib 의 논문 키를 적으면 제목 끝에 Cover 표시가 붙음
+  // (Home: about.md / Publications: publications.md 두 곳의 목록을 같게 유지)
+  var COVERS = ["kwak2025orthogonal", "kim2022allsolution"];
+  function addCovers() {
+    COVERS.forEach(function (key) {
+      var el = document.getElementById(key);
+      var li = el && el.closest("li");
+      var title = li && li.querySelector(".title");
+      if (!title || title.querySelector(".pub-cover")) return;
+      var tag = document.createElement("span");
+      tag.className = "pub-cover";
+      tag.textContent = "Cover";
+      title.appendChild(tag);
+    });
+  }
+
   function run() {
     var root = document.querySelector(".publications");
     if (!root) return;
@@ -4399,6 +4415,8 @@
     var ERA_LABEL = "\u2191  Kim Lab \u00b7 Ajou University";
     var first = root.querySelector('ol.bibliography > li[data-num="' + ERA_FROM + '"]');
     if (first) first.setAttribute("data-era", ERA_LABEL);
+
+    addCovers();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
