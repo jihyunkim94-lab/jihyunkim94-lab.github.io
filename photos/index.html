@@ -5,70 +5,54 @@
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://jihyunkim94-lab.github.io/photos/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Kim Lab </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">Team </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">News </a> </li> <li class="nav-item active"> <a class="nav-link" href="/photos/">Photos <span class="sr-only">(current)</span> </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Photos</h1> <p class="post-description"></p> </header> <article> <style>
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
-body, p, li, td, .navbar, .navbar-brand, h1, h2, h3, h4, h5, h6 {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
-}
-h1, h2, h3, .navbar-brand { font-weight: 700 !important; letter-spacing: -0.02em; }
-body { font-weight: 400; letter-spacing: -0.005em; }
-/* ===== 탭 이동 시 전체 축 밀림 방지 — 스크롤바 폭 항상 예약 ===== */
-html {
-  scrollbar-gutter: stable;
-  overflow-y: scroll;
-}
-body { overflow-x: clip; }
-/* 긴 캡션이 컨테이너를 넘기지 않도록 */
-.ph-item figcaption { overflow-wrap: break-word; word-break: break-word; }
-/* 네비게이션 */
-.navbar .navbar-nav, .navbar ul { margin-left: 2rem !important; margin-right: auto !important; }
-.navbar .container, .navbar .container-fluid, .navbar > div { justify-content: flex-start !important; }
-/* ===== 테마 공통: 크기 / 레이아웃 ===== */
-/* 연도 헤딩 — Publications 연도 헤딩과 동일 규격 */
-.ph-year {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  border-top: 1px solid var(--line-color);
-  padding-top: 0.9rem;
-  margin: 1.2rem 0 0.9rem 0;
-  clear: both;
-}
+/* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
+@import url("/assets/kimlab/kimlab.css?v=20261212");
+
+/* ===== Photos 전용 — 연도 라벨(.ph-year) 스타일은 공통 파일에서 ===== */
+.ph-year:first-of-type { margin-top: 0.4rem !important; }
 .ph-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.3em;
+  gap: 2rem 1.4rem;
   margin-bottom: 0.5rem;
 }
-/* 사진이 한 장뿐인 해 — 썸네일처럼 작게 놓이지 않도록 크게 */
-.ph-grid:has(> .ph-item:only-child) {
-  grid-template-columns: minmax(0, 320px);
-}
-/* 사진이 두 장인 해 — 지나치게 커지지 않게 상한 */
-.ph-grid:has(> .ph-item:nth-child(2):last-child) {
-  grid-template-columns: repeat(2, minmax(0, 320px));
-}
+/* 사진이 한 장 / 두 장인 해 — 크기 상한 */
+.ph-grid:has(> .ph-item:only-child) { grid-template-columns: minmax(0, 320px); }
+.ph-grid:has(> .ph-item:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 320px)); }
 /* YAML 에서 wide: true 를 준 사진은 두 칸 차지 */
 .ph-item.is-wide { grid-column: span 2; }
 
 .ph-item { margin: 0; }
 .ph-item img {
   width: 100%;
-  aspect-ratio: 4 / 3;          /* YAML의 ratio 값이 있으면 그것으로 덮어씀 */
+  aspect-ratio: 4 / 3;            /* YAML 의 ratio 값이 있으면 그것으로 덮어씀 */
   object-fit: cover;
   object-position: center;
-  border-radius: 8px;
+  border-radius: 0;
   display: block;
   cursor: zoom-in;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: opacity 0.25s ease;
 }
-.ph-item img:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+.ph-item img:hover { opacity: 0.88; }
+.ph-item figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
-.ph-item figcaption { font-size: 0.78rem; line-height: 1.45; margin-top: 0.55rem; }
-.ph-item .ph-cap { display: block; font-weight: 600; }
-.ph-item .ph-date { display: block; opacity: 0.65; font-size: 0.72rem; margin-top: 2px; }
-.ph-empty { font-size: 0.88rem; opacity: 0.5; font-style: italic; margin-top: 1rem; }
+.ph-item .ph-cap { display: block; font-weight: 500; color: var(--k-text); }
+.ph-item .ph-date {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-mute);
+}
+.ph-empty { font-size: 0.88rem; color: var(--k-mute); margin-top: 1rem; }
+
 /* 확대 보기 */
 .ph-lightbox {
   position: fixed;
@@ -78,31 +62,30 @@ body { overflow-x: clip; }
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1rem;
   padding: 2.5rem;
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(12, 12, 12, 0.94);
   cursor: zoom-out;
 }
 .ph-lightbox.on { display: flex; }
-.ph-lightbox .ph-lb-img {
-  max-width: 92vw;
-  max-height: 78vh;
-  object-fit: contain;
-  border-radius: 4px;
-}
+.ph-lightbox .ph-lb-img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 0; }
 .ph-lightbox .ph-lb-cap {
   color: #FCFCFC;
-  font-size: 0.84rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   text-align: center;
-  max-width: 60ch;
-  line-height: 1.5;
+  max-width: 70ch;
+  line-height: 1.6;
 }
 .ph-lightbox .ph-lb-close {
   position: absolute;
   top: 1rem;
   right: 1.4rem;
   color: #FCFCFC;
-  font-size: 1.8rem;
+  font-size: 1.6rem;
+  font-weight: 300;
   line-height: 1;
   background: none;
   border: none;
@@ -111,55 +94,12 @@ body { overflow-x: clip; }
 }
 .ph-lightbox .ph-lb-close:hover { opacity: 1; }
 @media (max-width: 700px) {
-  .ph-year { font-size: 1.3rem; }
-  .ph-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.8rem; }
+  .ph-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.4rem 0.8rem; }
   .ph-grid:has(> .ph-item:only-child),
   .ph-grid:has(> .ph-item:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
   .ph-item.is-wide { grid-column: span 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ph-item img { transition: none; }
-}
-/* ===== 라이트 모드: 색상 ===== */
-html[data-theme="light"] {
-  /* 연도 · 연도 구분선 밝기 (이 두 줄만 조절) */
-  --year-color: rgba(25, 25, 25, 0.45);
-  --line-color: rgba(25, 25, 25, 0.26);
-  --global-theme-color: #651FFF;
-  --global-hover-color: #651FFF;
-  --global-text-color: #191919;
-  --global-divider-color: rgba(25, 25, 25, 0.12);
-  --global-bg-color: #FCFCFC;
-  background-color: #FCFCFC;
-}
-html[data-theme="light"] body { background-color: #FCFCFC; color: #191919; }
-html[data-theme="light"] .navbar .nav-link,
-html[data-theme="light"] .navbar .nav-item.active .nav-link,
-html[data-theme="light"] .navbar .dropdown-toggle,
-html[data-theme="light"] .navbar-brand { color: #191919 !important; }
-html[data-theme="light"] .navbar .nav-link:hover,
-html[data-theme="light"] .navbar .nav-item.active .nav-link:hover,
-html[data-theme="light"] .navbar .dropdown-toggle:hover,
-html[data-theme="light"] .navbar-brand:hover { color: #651FFF !important; }
-html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3,
-html[data-theme="light"] h4, html[data-theme="light"] h5, html[data-theme="light"] h6,
-html[data-theme="light"] .post-title { color: #191919 !important; }
-html[data-theme="light"] p a, html[data-theme="light"] li a { color: #651FFF !important; }
-html[data-theme="light"] .ph-item .ph-cap { color: #191919 !important; }
-html[data-theme="light"] .ph-item .ph-date { color: #5A5A5A !important; }
-html[data-theme="light"] .ph-year { color: var(--year-color) !important; }
-html[data-theme="light"] .ph-year { border-top-color: var(--line-color) !important; }
-/* ===== 다크 모드: 색상 ===== */
-html[data-theme="dark"] {
-  /* 연도 · 연도 구분선 밝기 (이 두 줄만 조절) */
-  --year-color: rgba(252, 252, 252, 0.62);
-  --line-color: rgba(252, 252, 252, 0.38);
-}
-html[data-theme="dark"] .ph-item .ph-cap { color: #FCFCFC !important; }
-html[data-theme="dark"] .ph-item .ph-date { color: #B5B5B5 !important; }
-html[data-theme="dark"] .ph-year { color: var(--year-color) !important; }
-html[data-theme="dark"] .ph-year { border-top-color: var(--line-color) !important; }
-html[data-theme="dark"] .ph-item img:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+@media (prefers-reduced-motion: reduce) { .ph-item img { transition: none; } }
 </style> <div class="ph-year">2026</div> <div class="ph-grid"> <figure class="ph-item"> <img src="/assets/img/gallery/2026-12-mrs-fall-academic-family.jpg" alt="Academic family at MRS Fall 2026 — with Prof. Joohoon Kang and Prof. Mark Hersam" data-caption="Academic family at MRS Fall 2026 — with Prof. Joohoon Kang and Prof. Mark Hersam" style="aspect-ratio: 5 / 4;object-position: center 45%;" loading="lazy"> <figcaption> <span class="ph-cap">Academic family at MRS Fall 2026 — with Prof. Joohoon Kang and Prof. Mark Hersam</span> <span class="ph-date">Dec 03, 2026</span> </figcaption> </figure> <figure class="ph-item"> <img src="/assets/img/gallery/2026-08-mit-farewell.jpg" alt="Farewell dinner with the Cheema Group, MIT" data-caption="Farewell dinner with the Cheema Group, MIT" style="aspect-ratio: 5 / 4;" loading="lazy"> <figcaption> <span class="ph-cap">Farewell dinner with the Cheema Group, MIT</span> <span class="ph-date">Aug 14, 2026</span> </figcaption> </figure> </div> <div class="ph-lightbox" id="phLightbox"> <button class="ph-lb-close" type="button" aria-label="close">×</button> <img class="ph-lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""> <div class="ph-lb-cap"></div> </div> <script>
 (function () {
   var box = document.getElementById("phLightbox");
