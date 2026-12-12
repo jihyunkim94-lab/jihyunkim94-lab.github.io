@@ -4389,7 +4389,16 @@
 (function () {
   // 표지 논문(Cover) 표시 — papers.bib 의 논문 키를 적으면 제목 끝에 Cover 표시가 붙음
   // (Home: about.md / Publications: publications.md 두 곳의 목록을 같게 유지)
-  var COVERS = ["kwak2025orthogonal", "kim2022allsolution"];
+  // CV 의 "Highlighted in (Front/Back) Cover Image" 7편
+  var COVERS = [
+    "min2026indium",          // Adv. Funct. Mater. 2026 — Front cover
+    "kim2026multilevel",      // Adv. Opt. Mater. 2026 — Front cover
+    "kwak2025orthogonal",     // Nat. Electron. 2025 — Front cover
+    "yun2022bluephotodetector", // Adv. Mater. 2022 — Front cover
+    "cho2022ptnanoflowers",   // Small Sci. 2022 — Front cover
+    "kim2022allsolution",     // Adv. Mater. 2022 — Back cover
+    "kim2022areaselective"    // Nano Lett. 2022 — Cover
+  ];
   function addCovers() {
     COVERS.forEach(function (key) {
       var el = document.getElementById(key);
