@@ -7,9 +7,10 @@
   </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Kim Lab </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">Team </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item active"> <a class="nav-link" href="/publications/">Publications <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/news/">News </a> </li> <li class="nav-item "> <a class="nav-link" href="/photos/">Photos </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Publications</h1> <p class="post-description"></p> </header> <article> <style> /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */ @import url("/assets/kimlab/kimlab.css?v=20261212b"); /* ===== Publications 전용 — 논문 목록 스타일은 공통 파일에서 ===== */ /* 논문 번호 (자동 계산) — 왼쪽 열 */ .publications ol.bibliography > li { position: relative; padding-left: 3rem !important; } .publications ol.bibliography > li[data-num]::before { content: attr(data-num); position: absolute; left: 0; top: 1.2rem; width: 2rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--k-mute); } .publications ol.bibliography > li:first-child[data-num]::before { top: 0.36rem; } /* accepted / in press 표시 */ .publications .periodical + .periodical { font-size: 0.82rem !important; font-weight: 500 !important; font-style: italic; color: var(--k-mute) !important; margin-top: 0.15rem; } .publications .periodical + .periodical::first-letter { text-transform: uppercase; } /* accepted → Accepted */ .publications .periodical:empty { display: none; } /* 아주대 이후 논문 경계 — 해당 논문 아래 선 위에 작은 라벨 (경계 번호·문구는 아래 <script> 의 ERA_FROM / ERA_LABEL 에서 수정) */
 .publications ol.bibliography > li[data-era] {
   border-bottom: 1px solid var(--k-line-strong);
-  padding-bottom: 1.5rem !important;
+  padding-bottom: 2rem !important;            /* 라벨 위 간격 */
 }
-.publications ol.bibliography > li[data-era] + li { padding-top: 1.6rem !important; }
+.publications ol.bibliography > li[data-era] + li { padding-top: 2.2rem !important; }   /* 라벨 아래 간격 */
+.publications ol.bibliography > li[data-era] + li[data-num]::before { top: 2.35rem; }  /* 번호를 제목 줄에 맞춤 */
 .publications ol.bibliography > li[data-era]::after {
   content: attr(data-era);
   position: absolute;
@@ -31,6 +32,9 @@
 @media (max-width: 700px) {
   .publications ol.bibliography > li { padding-left: 2.2rem !important; }
   .publications ol.bibliography > li[data-era]::after { font-size: 0.74rem; }
+  .publications ol.bibliography > li[data-era] { padding-bottom: 1.6rem !important; }
+  .publications ol.bibliography > li[data-era] + li { padding-top: 1.8rem !important; }
+  .publications ol.bibliography > li[data-era] + li[data-num]::before { top: 1.95rem; }
   .publications ol.bibliography > li[data-num]::before { width: 1.6rem; font-size: 0.76rem; }
 }
 </style>
