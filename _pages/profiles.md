@@ -18,7 +18,7 @@ nav_order: 2
   margin-top: 0.4rem !important;
 }
 .tm-note {
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   line-height: 1.5;
   color: var(--k-mute);
   margin: 0;
@@ -41,7 +41,7 @@ nav_order: 2
   height: auto;
   max-height: 160px;
   min-height: 120px;
-  margin-right: 0.5rem;
+  margin-right: 0;                  /* 오른쪽 끝을 Home 슬라이더와 같은 선에 */
   position: relative;
   top: -0.3rem;
   border-radius: 50%;               /* 각진 사진으로 바꾸려면 0 */
@@ -57,9 +57,9 @@ nav_order: 2
 }
 .pi-namerow { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
 .pi-name {
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-size: 1.38rem;               /* Inter Bold — 크기는 이전(1.5rem)보다 살짝 작게 */
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.2;
   margin: 0;
   color: var(--k-text);
@@ -78,8 +78,8 @@ nav_order: 2
   transition: opacity 0.15s ease;
 }
 .pi-links a:hover { opacity: 0.5; }
-.pi-role { font-size: 0.95rem; line-height: 1.55; margin-bottom: 1rem; color: var(--k-sub); }
-.pi-contact { font-size: 0.95rem; line-height: 1.6; margin-bottom: 0; color: var(--k-text); }
+.pi-role { font-size: 1rem; line-height: 1.55; margin-bottom: 1rem; color: var(--k-sub); }
+.pi-contact { font-size: 1rem; line-height: 1.6; margin-bottom: 0; color: var(--k-text); }
 .pi-contact + .pi-contact { margin-top: 0.15rem; }
 .pi-contact .label {
   display: inline-block;
@@ -91,8 +91,8 @@ nav_order: 2
 /* 한글은 자간을 좁히고 한 단계 굵게 */
 .pi-kr { letter-spacing: -0.025em; font-weight: 500; }
 
-/* ===== 이력 표 ===== */
-.pi-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+/* ===== 이력 표 — 글자 크기·날짜 열 너비를 News 와 같게 ===== */
+.pi-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 .pi-table td {
   padding: 0.4rem 0;
   vertical-align: top;
@@ -101,9 +101,9 @@ nav_order: 2
   color: var(--k-text);
 }
 .pi-table td.when {
-  width: 165px;
+  width: 156px;
   white-space: nowrap;
-  padding-right: 0.8rem;
+  padding-right: 1rem;
   font-size: 0.88rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -112,7 +112,7 @@ nav_order: 2
 .pi-end { clear: both; }
 
 /* 지도교수 표기 — 이름은 포인트 컬러(본인 이름과 같은 보라) */
-.pi-adv { font-size: 0.86rem; white-space: nowrap; color: var(--k-mute); }
+.pi-adv { font-size: 0.88rem; white-space: nowrap; color: var(--k-mute); }
 .pi-adv a {
   color: var(--k-accent) !important;
   font-weight: 500;
@@ -128,15 +128,16 @@ nav_order: 2
 @media (max-width: 700px) {
   .pi-header { gap: 1rem; margin-bottom: 1.1rem; }
   .pi-photo-wrap { max-height: 130px; min-height: 96px; margin-right: 0; top: -0.2rem; }
-  .pi-name { font-size: 1.25rem; }
+  .pi-name { font-size: 1.2rem; }
   .pi-namerow { gap: 0.8rem; }
-  .pi-role { font-size: 0.88rem; line-height: 1.45; margin-bottom: 0.7rem; }
-  .pi-contact { font-size: 0.88rem; }
+  .pi-role { font-size: 0.92rem; line-height: 1.45; margin-bottom: 0.7rem; }
+  .pi-contact { font-size: 0.92rem; }
   .pi-contact .label { width: 56px; font-size: 0.82rem; }
-  .pi-table { font-size: 0.88rem; }
-  .pi-table td.when { width: 116px; font-size: 0.8rem; padding-right: 0.6rem; }
-  .pi-adv { display: block; margin-top: 0.1rem; white-space: normal; font-size: 0.8rem; }
+  .pi-table { font-size: 0.9rem; }
+  .pi-table td.when { width: 118px; font-size: 0.82rem; padding-right: 0.7rem; }
+  .pi-adv { display: block; margin-top: 0.1rem; white-space: normal; font-size: 0.82rem; }
   .tm-body { font-size: 0.95rem; }
+  .tm-note { font-size: 0.92rem; }
 }
 </style>
 
