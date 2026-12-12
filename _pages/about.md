@@ -232,6 +232,22 @@ html[data-theme="dark"] .kimlab-slide img {
 
 <script>
 (function () {
+  // 표지 논문(Cover) 표시 — papers.bib 의 논문 키를 적으면 제목 끝에 Cover 표시가 붙음
+  // (Home: about.md / Publications: publications.md 두 곳의 목록을 같게 유지)
+  var COVERS = ["kwak2025orthogonal", "kim2022allsolution"];
+  function addCovers() {
+    COVERS.forEach(function (key) {
+      var el = document.getElementById(key);
+      var li = el && el.closest("li");
+      var title = li && li.querySelector(".title");
+      if (!title || title.querySelector(".pub-cover")) return;
+      var tag = document.createElement("span");
+      tag.className = "pub-cover";
+      tag.textContent = "Cover";
+      title.appendChild(tag);
+    });
+  }
+
   // "selected publications" 목록 위에 공동 제1저자 범례를 삽입
   function addPubNote() {
     var pubs = document.querySelector(".publications");
@@ -241,10 +257,11 @@ html[data-theme="dark"] .kimlab-slide img {
     note.innerHTML = "\u2020 These authors contributed equally. &nbsp;&nbsp;* Corresponding author.";
     pubs.parentNode.insertBefore(note, pubs);
   }
+  function runPubs() { addPubNote(); addCovers(); }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", addPubNote);
+    document.addEventListener("DOMContentLoaded", runPubs);
   } else {
-    addPubNote();
+    runPubs();
   }
 })();
 </script>
