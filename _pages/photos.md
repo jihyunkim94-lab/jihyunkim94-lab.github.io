@@ -8,7 +8,7 @@ nav_order: 6
 ---
 <style>
 /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
-@import url("/assets/kimlab/kimlab.css?v=20261212");
+@import url("/assets/kimlab/kimlab.css?v=20261212b");
 
 /* ===== Photos 전용 — 연도 라벨(.ph-year) 스타일은 공통 파일에서 ===== */
 .ph-year:first-of-type { margin-top: 0.4rem !important; }
@@ -38,7 +38,7 @@ nav_order: 6
 .ph-item img:hover { opacity: 0.88; }
 .ph-item figcaption {
   margin-top: 0.7rem;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   overflow-wrap: break-word;
   word-break: break-word;
@@ -46,14 +46,12 @@ nav_order: 6
 .ph-item .ph-cap { display: block; font-weight: 500; color: var(--k-text); }
 .ph-item .ph-date {
   display: block;
-  margin-top: 0.3rem;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 400;
   color: var(--k-mute);
 }
-.ph-empty { font-size: 0.88rem; color: var(--k-mute); margin-top: 1rem; }
+.ph-empty { font-size: 0.95rem; color: var(--k-mute); margin-top: 1rem; }
 
 /* 확대 보기 */
 .ph-lightbox {
@@ -73,10 +71,8 @@ nav_order: 6
 .ph-lightbox .ph-lb-img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 0; }
 .ph-lightbox .ph-lb-cap {
   color: #FCFCFC;
-  font-size: 0.7rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   text-align: center;
   max-width: 70ch;
   line-height: 1.6;
