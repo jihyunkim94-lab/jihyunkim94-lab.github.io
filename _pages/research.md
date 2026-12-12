@@ -1,3 +1,4 @@
+html
 ---
 layout: page
 permalink: /research/
@@ -8,58 +9,46 @@ nav_order: 3
 
 {% raw %}
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
-/* Prevent horizontal shift between tabs: always reserve scrollbar width */
-html {
-  scrollbar-gutter: stable;
-  overflow-y: scroll;
-}
-body { overflow-x: clip; }
-/* Inter font, declared explicitly on custom classes */
-body, p, li, td, .navbar, .navbar-brand, h1, h2, h3, h4, h5, h6,
-.rs-sec, .rs-lede, .rs-prose, .rs-refs, .rs-refnote, .rs-fig {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
-}
-h1, h2, h3, .navbar-brand { font-weight: 700 !important; letter-spacing: -0.02em; }
-body { font-weight: 400; letter-spacing: -0.005em; }
-/* Navigation */
-.navbar .navbar-nav, .navbar ul { margin-left: 2rem !important; margin-right: auto !important; }
-.navbar .container, .navbar .container-fluid, .navbar > div { justify-content: flex-start !important; }
+/* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
+@import url("/assets/kimlab/kimlab.css?v=20261212");
 
-/* Hierarchy, matched to the Team page */
+/* ===== Research 전용 ===== */
+
+/* 장 제목 — 번호(01)는 작은 라벨로 위에, 제목은 가볍고 크게 */
 h2.rs-sec {
-  font-size: 1.38rem !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  border-top: 1px solid;
-  padding-top: 1.15rem;
-  margin: 2.6rem 0 1.2rem 0;
+  font-size: 1.4rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.25 !important;
+  color: var(--k-text) !important;
+  border-top: 1px solid var(--k-line-strong) !important;
+  padding-top: 1rem !important;
+  margin: 3.4rem 0 1.3rem 0 !important;
   clear: both;
 }
 h2.rs-sec.first {
-  border-top: none;
-  padding-top: 0;
-  margin-top: 1.6rem;
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0.4rem !important;
 }
 h2.rs-sec .num {
-  font-size: 0.82em;
-  font-weight: 800;
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  margin-right: 0.6em;
+  color: var(--k-mute);
+  margin: 0 0 0.55rem 0;
 }
 
-/* ===== 섹션 삽화 =====
-   세 그림 모두 동일한 규칙 — 본문 첫 줄에 맞춰 시작.
-   가로·세로 상한을 함께 걸어 비율이 달라도 시각적 크기가 균일해진다.
-   더 키우려면 두 값을 같은 비율로 올릴 것 (예: 320px / 390px)        */
+/* 섹션 그림 — 본문 첫 줄에 맞춰 오른쪽. 각진 모서리
+   더 키우려면 두 값을 같은 비율로 (예: 320px / 390px)      */
 .rs-fig {
   float: right;
   width: fit-content;
   max-width: 280px;
-  margin: 0.2rem 0 1.2rem 1.9rem;
-  border-radius: 8px;
+  margin: 0.3rem 0 1.2rem 2rem;
+  border-radius: 0;
   overflow: hidden;
   line-height: 0;
   background-color: #FFFFFF;
@@ -72,108 +61,54 @@ h2.rs-sec .num {
   max-height: 340px;
 }
 
-/* Body text — .rs-lede 를 붙인 문단만 한 단계 굵게 */
-.rs-lede {
-  font-size: 0.92rem !important;
-  font-weight: 500;
-  line-height: 1.65;
-  margin: 0 0 1rem 0;
-}
+/* 본문 */
 .rs-prose p {
-  font-size: 0.92rem;
-  line-height: 1.65;
-  margin: 0 0 1rem 0;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  margin: 0 0 1.1rem 0;
+  color: var(--k-text);
 }
-.rs-prose sup { font-size: 0.68em; line-height: 0; }
+.rs-lede { font-weight: 500; }
+.rs-prose sup { font-size: 0.66em; line-height: 0; }
 .rs-prose sup a {
-  text-decoration: none;
+  color: var(--k-mute) !important;
+  text-decoration: none !important;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: 500;
   padding: 0 0.05em;
 }
-.rs-prose sup a:hover { text-decoration: underline; }
+.rs-prose sup a:hover { color: var(--k-text) !important; }
 
 /* References */
 .rs-refnote {
-  font-size: 0.76rem;
+  font-size: 0.68rem;
   line-height: 1.5;
-  margin: -0.5rem 0 0.8rem 0;
+  color: var(--k-mute);
+  margin: -0.4rem 0 0.9rem 0;
 }
 ol.rs-refs {
   margin: 0;
-  padding-left: 1.5em;
-  font-size: 0.8rem;
-  line-height: 1.6;
+  padding-left: 1.6em;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--k-sub);
 }
-ol.rs-refs li {
-  margin-bottom: 0.5em;
-  scroll-margin-top: 5rem;
-}
-ol.rs-refs .self { font-weight: 700; }
+ol.rs-refs li { margin-bottom: 0.55em; scroll-margin-top: 5rem; }
+ol.rs-refs li::marker { color: var(--k-mute); font-variant-numeric: tabular-nums; }
+ol.rs-refs .self { font-weight: 600; color: var(--k-text); }
 ol.rs-refs .eq { font-size: 0.85em; vertical-align: super; line-height: 0; }
 
-/* 창이 좁아지면 그림을 한 단계 줄여 본문 폭을 확보 */
 @media (max-width: 1000px) {
   .rs-fig { max-width: 235px; margin-left: 1.6rem; }
   .rs-fig img { max-width: 235px; max-height: 290px; }
 }
-
 @media (max-width: 700px) {
-  h2.rs-sec { font-size: 1.18rem !important; margin: 2.1rem 0 0.95rem 0; }
-  h2.rs-sec.first { margin-top: 1.3rem; }
-  .rs-lede, .rs-prose p { font-size: 0.89rem; }
-  ol.rs-refs { font-size: 0.76rem; }
-  .rs-refnote { font-size: 0.73rem; }
-  .rs-fig {
-    float: none;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0.5rem auto 1.4rem auto;
-  }
-  .rs-fig img {
-    max-width: 100%;
-    max-height: 250px;
-  }
+  h2.rs-sec { font-size: 1.2rem !important; margin: 2.6rem 0 1rem 0 !important; }
+  .rs-prose p { font-size: 0.9rem; }
+  ol.rs-refs { font-size: 0.75rem; }
+  .rs-fig { float: none; width: fit-content; max-width: 100%; margin: 0.5rem auto 1.4rem auto; }
+  .rs-fig img { max-width: 100%; max-height: 250px; }
 }
-
-/* Light theme */
-html[data-theme="light"] {
-  --global-theme-color: #651FFF;
-  --global-hover-color: #651FFF;
-  --global-text-color: #191919;
-  --global-divider-color: rgba(25, 25, 25, 0.12);
-  --global-bg-color: #FCFCFC;
-  background-color: #FCFCFC;
-}
-html[data-theme="light"] body { background-color: #FCFCFC; color: #191919; }
-html[data-theme="light"] .navbar .nav-link,
-html[data-theme="light"] .navbar .nav-item.active .nav-link,
-html[data-theme="light"] .navbar .dropdown-toggle,
-html[data-theme="light"] .navbar-brand { color: #191919 !important; }
-html[data-theme="light"] .navbar .nav-link:hover,
-html[data-theme="light"] .navbar .nav-item.active .nav-link:hover,
-html[data-theme="light"] .navbar .dropdown-toggle:hover,
-html[data-theme="light"] .navbar-brand:hover { color: #651FFF !important; }
-html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3,
-html[data-theme="light"] h4, html[data-theme="light"] h5, html[data-theme="light"] h6,
-html[data-theme="light"] .post-title { color: #191919 !important; }
-html[data-theme="light"] h2.rs-sec { color: #191919 !important; border-top-color: rgba(25,25,25,0.22) !important; }
-html[data-theme="light"] h2.rs-sec .num { color: #651FFF !important; }
-html[data-theme="light"] .rs-lede,
-html[data-theme="light"] .rs-prose p { color: #191919 !important; }
-html[data-theme="light"] .rs-prose sup a { color: #651FFF !important; }
-html[data-theme="light"] ol.rs-refs,
-html[data-theme="light"] .rs-refnote { color: #7A7A7A !important; }
-html[data-theme="light"] ol.rs-refs .self { color: #191919 !important; }
-/* Dark theme */
-html[data-theme="dark"] h2.rs-sec { color: #FCFCFC !important; border-top-color: rgba(252,252,252,0.42) !important; }
-html[data-theme="dark"] h2.rs-sec .num { color: #86CFDA !important; }
-html[data-theme="dark"] .rs-lede,
-html[data-theme="dark"] .rs-prose p { color: #FCFCFC !important; }
-html[data-theme="dark"] .rs-prose sup a { color: #86CFDA !important; }
-html[data-theme="dark"] ol.rs-refs,
-html[data-theme="dark"] .rs-refnote { color: #8F8F8F !important; }
-html[data-theme="dark"] ol.rs-refs .self { color: #FCFCFC !important; }
 </style>
 {% endraw %}
 
