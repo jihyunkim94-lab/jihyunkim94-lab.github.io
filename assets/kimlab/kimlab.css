@@ -322,13 +322,29 @@ article > h2 a:hover { opacity: 0.5; }
 
 /* ---------------------------------------------------------------------
    10. Footer — 페이지 맨 아래 검은 블록
+       · 글이 짧은 페이지(News, Photos)도 footer 가 항상 화면 맨 아래에 붙도록
+         본문 영역이 남는 높이를 채움
+       · footer 위 간격 = 테마 기본 3rem + 본문 아래 여백 3rem (= 약 96px)
+         (테마의 mt-5 가 footer 의 margin 을 고정하므로 간격은 본문 쪽에서 조절)
    --------------------------------------------------------------------- */
+html body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+html body > * { flex-shrink: 0; }
+html body > div.container {
+  flex: 1 0 auto;
+  width: 100%;
+  padding-bottom: 3rem;             /* footer 위 간격 — 더 띄우려면 4rem */
+}
+
 footer, footer.fixed-bottom, footer.sticky-bottom {
   position: static !important;
   background-color: var(--k-footer-bg) !important;
   color: var(--k-footer-text) !important;
   border-top: none !important;
-  margin-top: 5.5rem !important;
   padding: 2.6rem 0 3.2rem 0 !important;
   font-size: 0.84rem !important;
   font-weight: 400;
@@ -358,5 +374,6 @@ body.fixed-bottom-footer, body { padding-bottom: 0 !important; }
   .publications .author, .publications .periodical { font-size: 0.82rem !important; }
   .news table th { width: 104px !important; font-size: 0.82rem !important; }
   .news table td { font-size: 0.92rem !important; }
-  footer { margin-top: 4rem !important; padding: 2rem 0 2.4rem 0 !important; font-size: 0.8rem !important; }
+  html body > div.container { padding-bottom: 2rem; }
+  footer { padding: 2rem 0 2.4rem 0 !important; font-size: 0.8rem !important; }
 }
