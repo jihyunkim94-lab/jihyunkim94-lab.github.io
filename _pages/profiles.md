@@ -6,92 +6,45 @@ nav: true
 nav_order: 2
 ---
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
-/* ===== 탭 이동 시 전체 축 밀림 방지 ===== */
-html {
-  scrollbar-gutter: stable;
-  overflow-y: scroll;
-}
-body { overflow-x: clip; }
-/* 폰트 — 영문은 Inter, 한글은 Pretendard 로 자동 전환 */
-body, p, li, td, .navbar, .navbar-brand, h1, h2, h3, h4, h5, h6,
-.tm-group, .tm-note, .tm-body,
-.pi-section, .pi-name, .pi-role, .pi-contact, .pi-adv, .pi-kr {
-  font-family: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont,
-               "Apple SD Gothic Neo", "Malgun Gothic", sans-serif !important;
-}
-h1, h2, h3, .navbar-brand { font-weight: 700 !important; letter-spacing: -0.02em; }
-body { font-weight: 400; letter-spacing: -0.005em; }
-/* 네비게이션 */
-.navbar .navbar-nav, .navbar ul { margin-left: 2rem !important; margin-right: auto !important; }
-.navbar .container, .navbar .container-fluid, .navbar > div { justify-content: flex-start !important; }
+/* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
+@import url("/assets/kimlab/kimlab.css?v=20261212");
 
-/* ============================================================
-   위계 1단계 — 대분류 (Principal Investigator / Graduate Students …)
-   ============================================================ */
-.tm-group {
-  font-size: 1.38rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  border-top: 1px solid;
-  padding-top: 1.15rem;
-  margin: 2.6rem 0 1.2rem 0;
-  clear: both;
-}
+/* ===== Team 전용 ===== */
+
+/* 대분류 라벨(.tm-group) 스타일은 공통 파일에서 — 첫 라벨만 위 여백/선 제거 */
 .tm-group.first {
-  border-top: none;
-  padding-top: 0;
-  margin-top: 1.6rem;
+  border-top: none !important;
+  padding-top: 0 !important;
+  margin-top: 0.4rem !important;
 }
 .tm-note {
   font-size: 0.86rem;
-  font-style: italic;
   line-height: 1.5;
-  margin: -0.5rem 0 0 0;
+  color: var(--k-mute);
+  margin: 0;
 }
 
-/* ============================================================
-   위계 2단계 — 소분류 (Professional Position / Education)
-   ============================================================ */
-.pi-section {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-top: 1px solid;
-  padding-top: 0.7rem;
-  margin: 1.6rem 0 0.55rem 0;
-  clear: both;
-}
-
-/* ===== PI 헤더: 이름줄 ~ 연락처 + 사진 =====
-   사진 높이는 텍스트 블록을 따라가고,
-   position/top 으로 크기 변화 없이 위치만 올린다.
-   더 올리려면 top 값을 -0.9rem 처럼 키울 것                    */
+/* ===== PI 헤더: 이름 ~ 연락처 + 사진 =====
+   사진 높이는 텍스트 블록을 따라가고, top 값으로 위치만 조정 */
 .pi-header {
   display: flex;
   align-items: stretch;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.4rem;
 }
-.pi-header-text {
-  flex: 1 1 auto;
-  min-width: 0;
-}
+.pi-header-text { flex: 1 1 auto; min-width: 0; }
 .pi-photo-wrap {
   flex: 0 0 auto;
   align-self: stretch;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;              /* 원형으로 되돌리려면 1 / 1 */
   height: auto;
-  max-height: 145px;
-  min-height: 112px;
+  max-height: 160px;
+  min-height: 120px;
   margin-right: 0.5rem;
   position: relative;
-  top: -0.6rem;
-  border-radius: 50%;
+  top: -0.3rem;
+  border-radius: 0;                 /* 원형으로 되돌리려면 50% */
   overflow: hidden;
   background-color: var(--global-bg-color);
 }
@@ -102,119 +55,93 @@ body { font-weight: 400; letter-spacing: -0.005em; }
   object-fit: cover;
   object-position: center 25%;
 }
-.pi-namerow { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; flex-wrap: wrap; }
-.pi-name { font-size: 1.26rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.2; }
-.pi-links { display: flex; align-items: center; gap: 0.5rem; }
-.pi-links a {
-  font-size: 1.02rem;
-  line-height: 1;
-  opacity: 0.85;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  text-decoration: none;
+.pi-namerow { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
+.pi-name {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--k-text);
 }
-.pi-links a:hover { opacity: 1; transform: translateY(-1px); }
-.pi-role { font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.8rem; }
-.pi-contact { font-size: 0.86rem; line-height: 1.6; margin-bottom: 0; }
-.pi-contact + .pi-contact { margin-top: 0.12rem; }
-.pi-contact .label { font-weight: 700; display: inline-block; width: 60px; }
-/* 한글은 Latin 대비 시각적으로 넓고 가늘게 보이므로 자간을 좁히고 한 단계 굵게 */
+/* CV · Scholar — 아이콘 대신 작은 대문자 텍스트 링크 */
+.pi-links { display: flex; align-items: baseline; gap: 1rem; }
+.pi-links a {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--k-text) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: opacity 0.15s ease;
+}
+.pi-links a:hover { opacity: 0.5; }
+.pi-role { font-size: 0.86rem; line-height: 1.55; margin-bottom: 1rem; color: var(--k-sub); }
+.pi-contact { font-size: 0.86rem; line-height: 1.6; margin-bottom: 0; color: var(--k-text); }
+.pi-contact + .pi-contact { margin-top: 0.15rem; }
+.pi-contact .label {
+  display: inline-block;
+  width: 64px;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--k-mute);
+}
+/* 한글은 자간을 좁히고 한 단계 굵게 */
 .pi-kr { letter-spacing: -0.025em; font-weight: 500; }
 
 /* ===== 이력 표 ===== */
 .pi-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-.pi-table td { padding: 0.3rem 0; vertical-align: top; border: none; line-height: 1.5; }
-.pi-table td.when { width: 155px; font-weight: 600; white-space: nowrap; padding-right: 0.8rem; }
+.pi-table td {
+  padding: 0.4rem 0;
+  vertical-align: top;
+  border: none;
+  line-height: 1.55;
+  color: var(--k-text);
+}
+.pi-table td.when {
+  width: 155px;
+  white-space: nowrap;
+  padding-right: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.47rem;
+}
 .pi-end { clear: both; }
 
-/* ===== 지도교수 표기 + 링크 ===== */
-.pi-adv {
-  font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-}
+/* 지도교수 표기 */
+.pi-adv { font-size: 0.78rem; white-space: nowrap; color: var(--k-mute); }
 .pi-adv a {
-  color: inherit;
+  color: inherit !important;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
-  text-decoration-color: currentColor;
-  transition: color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
+.pi-adv a:hover { opacity: 0.55; }
 
-/* ===== Open Positions 본문 ===== */
-.tm-body { font-size: 0.92rem; line-height: 1.65; }
+/* Open Positions 본문 */
+.tm-body { font-size: 0.94rem; line-height: 1.75; color: var(--k-text); }
 
 /* ===== 모바일: 배치는 그대로, 크기만 축소 ===== */
 @media (max-width: 700px) {
-  .tm-group { font-size: 1.18rem; margin: 2.1rem 0 0.95rem 0; }
-  .tm-group.first { margin-top: 1.3rem; }
-  .pi-header { gap: 1rem; margin-bottom: 1rem; }
-  .pi-photo-wrap { max-height: 125px; min-height: 90px; margin-right: 0; top: -0.35rem; }
-  .pi-name { font-size: 1.1rem; }
-  .pi-links a { font-size: 0.95rem; }
-  .pi-role { font-size: 0.82rem; line-height: 1.45; margin-bottom: 0.6rem; }
+  .pi-header { gap: 1rem; margin-bottom: 1.1rem; }
+  .pi-photo-wrap { max-height: 130px; min-height: 96px; margin-right: 0; top: -0.2rem; }
+  .pi-name { font-size: 1.15rem; }
+  .pi-namerow { gap: 0.8rem; }
+  .pi-role { font-size: 0.8rem; line-height: 1.45; margin-bottom: 0.7rem; }
   .pi-contact { font-size: 0.8rem; }
-  .pi-contact .label { width: 50px; }
+  .pi-contact .label { width: 52px; }
   .pi-table { font-size: 0.8rem; }
-  .pi-table td.when { width: 108px; font-size: 0.76rem; padding-right: 0.6rem; }
+  .pi-table td.when { width: 108px; font-size: 0.72rem; padding-right: 0.6rem; }
   .pi-adv { display: block; margin-top: 0.1rem; white-space: normal; font-size: 0.72rem; }
-  .tm-body { font-size: 0.89rem; }
+  .tm-body { font-size: 0.9rem; }
 }
-
-/* ===== 라이트 모드: 색상 ===== */
-html[data-theme="light"] {
-  --global-theme-color: #651FFF;
-  --global-hover-color: #651FFF;
-  --global-text-color: #191919;
-  --global-divider-color: rgba(25, 25, 25, 0.12);
-  --global-bg-color: #FCFCFC;
-  background-color: #FCFCFC;
-}
-html[data-theme="light"] body { background-color: #FCFCFC; color: #191919; }
-html[data-theme="light"] .navbar .nav-link,
-html[data-theme="light"] .navbar .nav-item.active .nav-link,
-html[data-theme="light"] .navbar .dropdown-toggle,
-html[data-theme="light"] .navbar-brand { color: #191919 !important; }
-html[data-theme="light"] .navbar .nav-link:hover,
-html[data-theme="light"] .navbar .nav-item.active .nav-link:hover,
-html[data-theme="light"] .navbar .dropdown-toggle:hover,
-html[data-theme="light"] .navbar-brand:hover { color: #651FFF !important; }
-html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3,
-html[data-theme="light"] h4, html[data-theme="light"] h5, html[data-theme="light"] h6,
-html[data-theme="light"] .post-title { color: #191919 !important; }
-html[data-theme="light"] p a, html[data-theme="light"] li a { color: #651FFF !important; }
-html[data-theme="light"] .tm-group,
-html[data-theme="light"] .pi-name,
-html[data-theme="light"] .pi-table td,
-html[data-theme="light"] .pi-contact .label,
-html[data-theme="light"] .pi-kr,
-html[data-theme="light"] .tm-body { color: #191919 !important; }
-html[data-theme="light"] .pi-section { color: #8A8A8A !important; }
-html[data-theme="light"] .tm-note { color: #9A9A9A !important; }
-html[data-theme="light"] .pi-role { color: #5A5A5A !important; }
-html[data-theme="light"] .pi-adv { color: #7A7A7A !important; }
-html[data-theme="light"] .pi-adv a:hover { color: #651FFF !important; }
-html[data-theme="light"] .tm-group { border-top-color: rgba(25,25,25,0.22) !important; }
-html[data-theme="light"] .pi-section { border-top-color: rgba(25,25,25,0.10) !important; }
-html[data-theme="light"] .pi-links a { color: #651FFF !important; }
-html[data-theme="light"] .pi-photo-wrap { background-color: #FCFCFC; }
-/* ===== 다크 모드: 색상 ===== */
-html[data-theme="dark"] .tm-group,
-html[data-theme="dark"] .pi-name,
-html[data-theme="dark"] .pi-table td,
-html[data-theme="dark"] .pi-contact .label,
-html[data-theme="dark"] .pi-kr,
-html[data-theme="dark"] .tm-body { color: #FCFCFC !important; }
-html[data-theme="dark"] .pi-section { color: #909090 !important; }
-html[data-theme="dark"] .tm-note { color: #7F7F7F !important; }
-html[data-theme="dark"] .pi-role { color: #B5B5B5 !important; }
-html[data-theme="dark"] .pi-adv { color: #8F8F8F !important; }
-html[data-theme="dark"] .pi-adv a:hover { color: #86CFDA !important; }
-html[data-theme="dark"] .tm-group { border-top-color: rgba(252,252,252,0.42) !important; }
-html[data-theme="dark"] .pi-section { border-top-color: rgba(252,252,252,0.18) !important; }
-html[data-theme="dark"] .pi-links a { color: #86CFDA !important; }
-html[data-theme="dark"] .pi-photo-wrap { background-color: #1F1F1F; }
 </style>
 
 <div class="tm-group first">Principal Investigator</div>
@@ -224,8 +151,8 @@ html[data-theme="dark"] .pi-photo-wrap { background-color: #1F1F1F; }
     <div class="pi-namerow">
       <span class="pi-name">Jihyun Kim, Ph.D.</span>
       <span class="pi-links">
-        <a href="{{ '/assets/pdf/CV_JIHYUN_KIM.pdf' | relative_url }}" target="_blank" title="Curriculum Vitae"><i class="ai ai-cv"></i></a>
-        <a href="https://scholar.google.com/citations?hl=ko&user=68-RYuUAAAAJ" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+        <a href="{{ '/assets/pdf/CV_JIHYUN_KIM.pdf' | relative_url }}" target="_blank" title="Curriculum Vitae">CV</a>
+        <a href="https://scholar.google.com/citations?hl=ko&user=68-RYuUAAAAJ" target="_blank" title="Google Scholar">Google Scholar</a>
       </span>
     </div>
     <div class="pi-role">
