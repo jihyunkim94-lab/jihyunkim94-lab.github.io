@@ -7,7 +7,7 @@ nav_order: 2
 ---
 <style>
 /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
-@import url("/assets/kimlab/kimlab.css?v=20261212");
+@import url("/assets/kimlab/kimlab.css?v=20261212b");
 
 /* ===== Team 전용 ===== */
 
@@ -18,7 +18,7 @@ nav_order: 2
   margin-top: 0.4rem !important;
 }
 .tm-note {
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: var(--k-mute);
   margin: 0;
@@ -37,14 +37,14 @@ nav_order: 2
 .pi-photo-wrap {
   flex: 0 0 auto;
   align-self: stretch;
-  aspect-ratio: 4 / 5;              /* 원형으로 되돌리려면 1 / 1 */
+  aspect-ratio: 1 / 1;              /* 원형 사진 */
   height: auto;
   max-height: 160px;
   min-height: 120px;
   margin-right: 0.5rem;
   position: relative;
   top: -0.3rem;
-  border-radius: 0;                 /* 원형으로 되돌리려면 50% */
+  border-radius: 50%;               /* 각진 사진으로 바꾸려면 0 */
   overflow: hidden;
   background-color: var(--global-bg-color);
 }
@@ -57,20 +57,19 @@ nav_order: 2
 }
 .pi-namerow { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 0.45rem; flex-wrap: wrap; }
 .pi-name {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
   margin: 0;
   color: var(--k-text);
 }
-/* CV · Scholar — 아이콘 대신 작은 대문자 텍스트 링크 */
+/* CV · Scholar — 아이콘 대신 텍스트 링크 */
 .pi-links { display: flex; align-items: baseline; gap: 1rem; }
 .pi-links a {
-  font-size: 0.62rem;
+  font-size: 0.86rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   line-height: 1.4;
   color: var(--k-text) !important;
   text-decoration: none !important;
@@ -79,23 +78,21 @@ nav_order: 2
   transition: opacity 0.15s ease;
 }
 .pi-links a:hover { opacity: 0.5; }
-.pi-role { font-size: 0.86rem; line-height: 1.55; margin-bottom: 1rem; color: var(--k-sub); }
-.pi-contact { font-size: 0.86rem; line-height: 1.6; margin-bottom: 0; color: var(--k-text); }
+.pi-role { font-size: 0.95rem; line-height: 1.55; margin-bottom: 1rem; color: var(--k-sub); }
+.pi-contact { font-size: 0.95rem; line-height: 1.6; margin-bottom: 0; color: var(--k-text); }
 .pi-contact + .pi-contact { margin-top: 0.15rem; }
 .pi-contact .label {
   display: inline-block;
   width: 64px;
-  font-size: 0.62rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--k-mute);
 }
 /* 한글은 자간을 좁히고 한 단계 굵게 */
 .pi-kr { letter-spacing: -0.025em; font-weight: 500; }
 
 /* ===== 이력 표 ===== */
-.pi-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.pi-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
 .pi-table td {
   padding: 0.4rem 0;
   vertical-align: top;
@@ -104,47 +101,46 @@ nav_order: 2
   color: var(--k-text);
 }
 .pi-table td.when {
-  width: 155px;
+  width: 165px;
   white-space: nowrap;
   padding-right: 0.8rem;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   padding-top: 0.47rem;
 }
 .pi-end { clear: both; }
 
-/* 지도교수 표기 */
-.pi-adv { font-size: 0.78rem; white-space: nowrap; color: var(--k-mute); }
+/* 지도교수 표기 — 이름은 포인트 컬러(본인 이름과 같은 보라) */
+.pi-adv { font-size: 0.86rem; white-space: nowrap; color: var(--k-mute); }
 .pi-adv a {
-  color: inherit !important;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  color: var(--k-accent) !important;
+  font-weight: 500;
+  text-decoration: none !important;
   transition: opacity 0.15s ease;
 }
-.pi-adv a:hover { opacity: 0.55; }
+.pi-adv a:hover { opacity: 0.6; text-decoration: underline !important; text-underline-offset: 2px; }
 
 /* Open Positions 본문 */
-.tm-body { font-size: 0.94rem; line-height: 1.75; color: var(--k-text); }
+.tm-body { font-size: 1rem; line-height: 1.75; color: var(--k-text); }
 
 /* ===== 모바일: 배치는 그대로, 크기만 축소 ===== */
 @media (max-width: 700px) {
   .pi-header { gap: 1rem; margin-bottom: 1.1rem; }
   .pi-photo-wrap { max-height: 130px; min-height: 96px; margin-right: 0; top: -0.2rem; }
-  .pi-name { font-size: 1.15rem; }
+  .pi-name { font-size: 1.25rem; }
   .pi-namerow { gap: 0.8rem; }
-  .pi-role { font-size: 0.8rem; line-height: 1.45; margin-bottom: 0.7rem; }
-  .pi-contact { font-size: 0.8rem; }
-  .pi-contact .label { width: 52px; }
-  .pi-table { font-size: 0.8rem; }
-  .pi-table td.when { width: 108px; font-size: 0.72rem; padding-right: 0.6rem; }
-  .pi-adv { display: block; margin-top: 0.1rem; white-space: normal; font-size: 0.72rem; }
-  .tm-body { font-size: 0.9rem; }
+  .pi-role { font-size: 0.88rem; line-height: 1.45; margin-bottom: 0.7rem; }
+  .pi-contact { font-size: 0.88rem; }
+  .pi-contact .label { width: 56px; font-size: 0.82rem; }
+  .pi-table { font-size: 0.88rem; }
+  .pi-table td.when { width: 116px; font-size: 0.8rem; padding-right: 0.6rem; }
+  .pi-adv { display: block; margin-top: 0.1rem; white-space: normal; font-size: 0.8rem; }
+  .tm-body { font-size: 0.95rem; }
 }
 </style>
 
-<div class="tm-group first">Principal Investigator</div>
+<div class="tm-group first">Principal investigator</div>
 
 <div class="pi-header">
   <div class="pi-header-text">
@@ -171,7 +167,7 @@ nav_order: 2
   </div>
 </div>
 
-<div class="pi-section">Professional Position</div>
+<div class="pi-section">Professional position</div>
 <table class="pi-table">
   <tr>
     <td class="when">2026.09 – Present</td>
@@ -204,13 +200,13 @@ nav_order: 2
 
 <div class="pi-end"></div>
 
-<div class="tm-group">Graduate Students</div>
-<div class="tm-note">Recruiting — see Open Positions below.</div>
+<div class="tm-group">Graduate students</div>
+<div class="tm-note">Recruiting — see Open positions below.</div>
 
-<div class="tm-group">Undergraduate Researchers</div>
-<div class="tm-note">Recruiting — see Open Positions below.</div>
+<div class="tm-group">Undergraduate researchers</div>
+<div class="tm-note">Recruiting — see Open positions below.</div>
 
-<div class="tm-group">Open Positions</div>
+<div class="tm-group">Open positions</div>
 
 <div class="tm-body">
 Kim Lab is recruiting <strong>graduate students</strong> (M.S. / Ph.D.) and <strong>undergraduate interns</strong> starting September 2026. We welcome students with backgrounds in electrical engineering, materials science, chemical engineering, chemistry, or physics — and, more importantly, a willingness to learn what they do not yet know.
