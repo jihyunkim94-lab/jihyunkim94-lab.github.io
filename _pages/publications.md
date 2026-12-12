@@ -43,9 +43,10 @@ nav_order: 4
    (경계 번호·문구는 아래 <script> 의 ERA_FROM / ERA_LABEL 에서 수정) */
 .publications ol.bibliography > li[data-era] {
   border-bottom: 1px solid var(--k-line-strong);
-  padding-bottom: 1.5rem !important;
+  padding-bottom: 2rem !important;            /* 라벨 위 간격 */
 }
-.publications ol.bibliography > li[data-era] + li { padding-top: 1.6rem !important; }
+.publications ol.bibliography > li[data-era] + li { padding-top: 2.2rem !important; }   /* 라벨 아래 간격 */
+.publications ol.bibliography > li[data-era] + li[data-num]::before { top: 2.35rem; }  /* 번호를 제목 줄에 맞춤 */
 .publications ol.bibliography > li[data-era]::after {
   content: attr(data-era);
   position: absolute;
@@ -67,6 +68,9 @@ nav_order: 4
 @media (max-width: 700px) {
   .publications ol.bibliography > li { padding-left: 2.2rem !important; }
   .publications ol.bibliography > li[data-era]::after { font-size: 0.74rem; }
+  .publications ol.bibliography > li[data-era] { padding-bottom: 1.6rem !important; }
+  .publications ol.bibliography > li[data-era] + li { padding-top: 1.8rem !important; }
+  .publications ol.bibliography > li[data-era] + li[data-num]::before { top: 1.95rem; }
   .publications ol.bibliography > li[data-num]::before { width: 1.6rem; font-size: 0.76rem; }
 }
 </style>
