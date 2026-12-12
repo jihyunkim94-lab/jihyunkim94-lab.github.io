@@ -1,11 +1,11 @@
 /* =====================================================================
-   KIM LAB — 사이트 공통 디자인 (COS 톤)
+   KIM LAB — 사이트 공통 디자인 (COS 톤 · v2)
    ---------------------------------------------------------------------
    모든 탭이 이 파일 하나를 함께 씁니다. 여기만 고치면 전 탭에 반영됩니다.
-   · 색      : 흑백 + 포인트 1개(본인 이름)
-   · 글자    : Inter / Pretendard, 굵기 400–600
-   · 섹션 제목: 작은 대문자 라벨 + 1px 선
-   · 모서리  : 전부 각지게(0), 그림자 없음
+   · 색      : 흑백 + 포인트 1개(본인 이름 · 지도교수 이름)
+   · 글자    : Inter (한글은 Pretendard), 전부 일반 표기 — 전체 대문자 없음
+   · 섹션 제목: 첫 글자만 대문자 + 1px 선
+   · 모서리  : 각지게(0), 그림자 없음
    ===================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
@@ -17,14 +17,14 @@
 html[data-theme="light"] {
   --k-text: #191919;               /* 본문·제목 */
   --k-sub: #5A5A5A;                /* 저자·보조 텍스트 */
-  --k-mute: #8C8C8C;               /* 라벨·날짜·번호 */
+  --k-mute: #8C8C8C;               /* 날짜·번호 */
   --k-line: rgba(25, 25, 25, 0.12);         /* 항목 사이 얇은 선 */
   --k-line-strong: rgba(25, 25, 25, 0.75);  /* 섹션 제목 위 선 */
-  --k-accent: #651FFF;             /* 포인트 — 본인 이름에만 사용 */
+  --k-accent: #651FFF;             /* 포인트 — 본인 이름 · 지도교수 이름 */
   --k-footer-bg: #191919;
   --k-footer-text: #FCFCFC;
 
-  --global-theme-color: #191919;   /* 테마 기본 포인트색도 흑백으로 */
+  --global-theme-color: #191919;
   --global-hover-color: #191919;
   --global-text-color: #191919;
   --global-divider-color: rgba(25, 25, 25, 0.12);
@@ -48,16 +48,14 @@ html[data-theme="dark"] {
 }
 
 /* ---------------------------------------------------------------------
-   2. 기본 — 폰트 / 탭 이동 시 축 밀림 방지
+   2. 기본 — 모든 글자 Inter / 탭 이동 시 축 밀림 방지
    --------------------------------------------------------------------- */
 html { scrollbar-gutter: stable; overflow-y: scroll; }
-body { overflow-x: clip; font-weight: 400; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; font-weight: 400; letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; }
 
-body, p, li, td, th, a, button, input, figcaption, footer,
-h1, h2, h3, h4, h5, h6,
-.navbar, .navbar-brand, .post-title, .post-description, .desc,
-.title, .author, .periodical, .news, .pub-note,
-[class^="kimlab-"], [class^="tm-"], [class^="pi-"], [class^="rs-"], [class^="nw-"], [class^="ph-"] {
+/* 아이콘(<i>)만 빼고 사이트의 모든 글자를 Inter 로 */
+html body,
+html body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not(.ai) {
   font-family: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont,
                "Apple SD Gothic Neo", "Malgun Gothic", sans-serif !important;
 }
@@ -68,7 +66,7 @@ strong, b { font-weight: 600; }
 #back-to-top, .back-to-top { display: none !important; }
 
 /* ---------------------------------------------------------------------
-   3. 상단 네비게이션 — 작은 대문자, 현재 탭은 밑줄
+   3. 상단 네비게이션 — 일반 표기, 현재 탭은 밑줄
    --------------------------------------------------------------------- */
 .navbar {
   background-color: var(--global-bg-color) !important;
@@ -83,20 +81,20 @@ strong, b { font-weight: 600; }
   opacity: 1 !important;
   display: inline-block !important;
   transform: none !important;
-  font-size: 0.84rem !important;
+  font-size: 1.05rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.18em !important;
-  text-transform: uppercase;
+  letter-spacing: -0.015em !important;
+  text-transform: none !important;
   text-decoration: none !important;
   color: var(--k-text) !important;
 }
 .navbar .nav-link,
 .navbar .nav-item.active .nav-link,
 .navbar .dropdown-toggle {
-  font-size: 0.7rem !important;
+  font-size: 0.92rem !important;
   font-weight: 500 !important;
-  letter-spacing: 0.13em !important;
-  text-transform: uppercase;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
   color: var(--k-text) !important;
   transition: opacity 0.15s ease;
 }
@@ -106,33 +104,34 @@ strong, b { font-weight: 600; }
   text-underline-offset: 7px;
 }
 .navbar .nav-link:hover, .navbar-brand:hover { opacity: 0.5; color: var(--k-text) !important; }
-#light-toggle, #light-toggle i { color: var(--k-text) !important; font-size: 0.78rem; }
+#light-toggle, #light-toggle i { color: var(--k-text) !important; font-size: 0.86rem; }
 
 /* ---------------------------------------------------------------------
    4. 페이지 제목 (Team / Research / …) + 부제
    --------------------------------------------------------------------- */
 .post-header { margin-bottom: 2.6rem !important; }
 .post-title {
-  font-size: 2.1rem !important;
+  font-size: 2.25rem !important;
   font-weight: 500 !important;
   letter-spacing: -0.035em !important;
   line-height: 1.1 !important;
   color: var(--k-text) !important;
 }
 .post-description, .post-header .desc, p.desc {
-  font-size: 0.68rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.15em !important;
-  text-transform: uppercase;
-  line-height: 1.6 !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  line-height: 1.55 !important;
   color: var(--k-sub) !important;
-  margin: 0.8rem 0 0 0 !important;
+  margin: 0.7rem 0 0 0 !important;
 }
 .post-description:empty { display: none; }
 .post-header + hr, article hr, hr { border-color: var(--k-line) !important; opacity: 1; }
 
 /* ---------------------------------------------------------------------
-   5. 섹션 라벨 — 모든 탭 공통 (NEWS / 2026 / GRADUATE STUDENTS …)
+   5. 섹션 제목 — 모든 탭 공통 (News / Selected publications / 2026 …)
+      첫 글자만 대문자, 논문 제목보다 한 단계 크게
    --------------------------------------------------------------------- */
 .k-label,
 article > h2,
@@ -141,35 +140,40 @@ article > h2,
 .ph-year,
 .publications h2.bibliography {
   display: block;
-  font-size: 0.7rem !important;
+  font-size: 1.18rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.15em !important;
-  text-transform: uppercase !important;
-  line-height: 1.4 !important;
+  letter-spacing: -0.018em !important;
+  text-transform: none !important;
+  line-height: 1.35 !important;
   font-variant-numeric: tabular-nums;
   text-align: left !important;
   float: none !important;
   color: var(--k-text) !important;
   border: none !important;
   border-top: 1px solid var(--k-line-strong) !important;
-  padding: 0.85rem 0 0 0 !important;
+  padding: 0.9rem 0 0 0 !important;
   margin: 3.2rem 0 1.2rem 0 !important;
   clear: both;
 }
+/* 소문자로 들어온 제목(news, selected publications)도 첫 글자는 대문자로 */
+.k-label::first-letter,
+article > h2::first-letter,
+.tm-group::first-letter,
+.pi-section::first-letter { text-transform: uppercase; }
 article > h2 a { color: inherit !important; text-decoration: none !important; }
 article > h2 a:hover { opacity: 0.5; }
 
-/* 하위 라벨 (Professional Position / Education) — 한 단계 연하게 */
+/* 하위 제목 (Professional position / Education) — 한 단계 작고 연하게 */
 .k-sublabel, .pi-section {
   display: block;
-  font-size: 0.64rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.15em !important;
-  text-transform: uppercase !important;
-  color: var(--k-mute) !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: var(--k-sub) !important;
   border-top: 1px solid var(--k-line) !important;
-  padding-top: 0.75rem !important;
-  margin: 2rem 0 0.7rem 0 !important;
+  padding-top: 0.8rem !important;
+  margin: 2.1rem 0 0.8rem 0 !important;
   clear: both;
 }
 
@@ -195,7 +199,7 @@ article > h2 a:hover { opacity: 0.5; }
 .publications ol.bibliography > li {
   list-style: none;
   margin: 0 !important;
-  padding: 1rem 0 !important;
+  padding: 1.05rem 0 !important;
   border-bottom: 1px solid var(--k-line);
 }
 .publications ol.bibliography > li:first-child { padding-top: 0.2rem !important; }
@@ -209,16 +213,16 @@ article > h2 a:hover { opacity: 0.5; }
   padding-right: 0 !important;
 }
 .publications .title {
-  font-size: 0.94rem !important;
+  font-size: 1.02rem !important;
   font-weight: 500 !important;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.014em;
   line-height: 1.45;
   color: var(--k-text) !important;
   margin-bottom: 0.3rem !important;
 }
 .publications .author,
 .publications .periodical {
-  font-size: 0.78rem !important;
+  font-size: 0.86rem !important;
   font-weight: 400 !important;
   line-height: 1.5;
   color: var(--k-sub) !important;
@@ -226,7 +230,7 @@ article > h2 a:hover { opacity: 0.5; }
 .publications .author { margin-bottom: 0.1rem !important; }
 .publications .author a,
 .publications .author .more-authors { color: var(--k-sub) !important; }
-/* 본인 이름 — 사이트에서 유일한 포인트 컬러 */
+/* 본인 이름 — 포인트 컬러 */
 .publications .author em,
 .publications .author strong {
   font-style: normal !important;
@@ -240,11 +244,10 @@ article > h2 a:hover { opacity: 0.5; }
 
 /* † / * 범례 */
 .pub-note {
-  font-size: 0.68rem !important;
-  letter-spacing: 0.02em;
+  font-size: 0.8rem !important;
   line-height: 1.5;
   color: var(--k-mute) !important;
-  margin: -0.4rem 0 0.8rem 0;
+  margin: -0.3rem 0 0.9rem 0;
 }
 
 /* ---------------------------------------------------------------------
@@ -257,37 +260,37 @@ article > h2 a:hover { opacity: 0.5; }
   border: none !important;
   background: transparent !important;
   vertical-align: top !important;
-  padding: 0.75rem 0 !important;
+  padding: 0.8rem 0 !important;
   line-height: 1.55 !important;
 }
 .news table th {
-  width: 130px !important;
+  width: 140px !important;
   white-space: nowrap;
   padding-right: 1rem !important;
   padding-top: 0.86rem !important;
-  font-size: 0.66rem !important;
+  font-size: 0.88rem !important;
   font-weight: 500 !important;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none !important;
   font-variant-numeric: tabular-nums;
   color: var(--k-sub) !important;
 }
-.news table td { font-size: 0.88rem !important; color: var(--k-text) !important; }
+.news table td { font-size: 0.98rem !important; color: var(--k-text) !important; }
 
 /* ---------------------------------------------------------------------
-   9. 연락 링크 (Home 하단) — 아이콘 대신 대문자 텍스트
+   9. 연락 링크 (Home 하단) — 아이콘 대신 텍스트
    --------------------------------------------------------------------- */
 .social { margin-top: 0 !important; text-align: left !important; }
 .social::before {
   content: "Contact";
   display: block;
-  font-size: 0.7rem;
+  font-size: 1.18rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: -0.018em;
+  line-height: 1.35;
   color: var(--k-text);
   border-top: 1px solid var(--k-line-strong);
-  padding-top: 0.85rem;
+  padding-top: 0.9rem;
   margin: 3.2rem 0 1.3rem 0;
 }
 .social .contact-icons {
@@ -295,13 +298,13 @@ article > h2 a:hover { opacity: 0.5; }
   flex-wrap: wrap;
   justify-content: flex-start !important;
   gap: 0.6rem 2rem;
-  font-size: 0.7rem !important;
+  font-size: 0.96rem !important;
 }
 .social .contact-icons a {
-  font-size: 0.7rem !important;
+  font-size: 0.96rem !important;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  text-transform: none;
   line-height: 1.4;
   color: var(--k-text) !important;
   text-decoration: none !important;
@@ -318,7 +321,7 @@ article > h2 a:hover { opacity: 0.5; }
 .social .contact-note:empty { display: none; }
 
 /* ---------------------------------------------------------------------
-   10. Footer — 페이지 맨 아래 검은 블록 (화면 고정 해제)
+   10. Footer — 페이지 맨 아래 검은 블록
    --------------------------------------------------------------------- */
 footer, footer.fixed-bottom, footer.sticky-bottom {
   position: static !important;
@@ -327,11 +330,11 @@ footer, footer.fixed-bottom, footer.sticky-bottom {
   border-top: none !important;
   margin-top: 5.5rem !important;
   padding: 2.6rem 0 3.2rem 0 !important;
-  font-size: 0.64rem !important;
-  font-weight: 500;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  line-height: 1.9;
+  font-size: 0.84rem !important;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none !important;
+  line-height: 1.8;
   text-align: left !important;
 }
 footer .container { text-align: left !important; color: inherit !important; }
@@ -345,13 +348,15 @@ body.fixed-bottom-footer, body { padding-bottom: 0 !important; }
 @media (max-width: 700px) {
   .navbar .navbar-nav, .navbar ul { margin-left: 0 !important; }
   .navbar .nav-link { padding: 0.55rem 0 !important; }
-  .post-title { font-size: 1.75rem !important; }
+  .post-title { font-size: 1.85rem !important; }
   .post-header { margin-bottom: 2rem !important; }
+  .post-description, .post-header .desc, p.desc { font-size: 0.92rem !important; }
   .k-label, article > h2, .tm-group, .nw-year, .ph-year,
-  .publications h2.bibliography, .social::before { margin-top: 2.6rem !important; }
-  .publications .title { font-size: 0.9rem !important; }
-  .publications .author, .publications .periodical { font-size: 0.75rem !important; }
-  .news table th { width: 100px !important; font-size: 0.62rem !important; }
-  .news table td { font-size: 0.84rem !important; }
-  footer { margin-top: 4rem !important; padding: 2rem 0 2.4rem 0 !important; font-size: 0.6rem !important; }
+  .publications h2.bibliography { font-size: 1.08rem !important; margin-top: 2.6rem !important; }
+  .social::before { font-size: 1.08rem; margin-top: 2.6rem; }
+  .publications .title { font-size: 0.97rem !important; }
+  .publications .author, .publications .periodical { font-size: 0.82rem !important; }
+  .news table th { width: 104px !important; font-size: 0.82rem !important; }
+  .news table td { font-size: 0.92rem !important; }
+  footer { margin-top: 4rem !important; padding: 2rem 0 2.4rem 0 !important; font-size: 0.8rem !important; }
 }
