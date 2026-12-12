@@ -17,13 +17,13 @@ latest_posts:
 ---
 <style>
 /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
-@import url("/assets/kimlab/kimlab.css?v=20261212");
+@import url("/assets/kimlab/kimlab.css?v=20261212b");
 
 /* ===== Home 전용 ===== */
 
 /* 소개 문단 */
 .kimlab-text p {
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.75;
   margin: 0 0 1.1rem 0;
   color: var(--k-text);
@@ -50,12 +50,12 @@ latest_posts:
   border-radius: 0;
   display: block;
 }
-.kimlab-cap { font-size: 0.74rem; line-height: 1.45; margin-top: 0.75rem; color: var(--k-text); }
+.kimlab-cap { font-size: 0.82rem; line-height: 1.45; margin-top: 0.75rem; color: var(--k-text); }
 .kimlab-cap .tag {
   display: block;
-  font-size: 0.6rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0;
   color: var(--k-mute);
   margin-bottom: 0.3rem;
 }
@@ -105,7 +105,7 @@ latest_posts:
     max-width: 320px;
     margin: 1.8rem auto 0.5rem auto;
   }
-  .kimlab-text p { font-size: 0.9rem; }
+  .kimlab-text p { font-size: 0.95rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kimlab-slide, .kimlab-dot { transition: none; }
@@ -119,7 +119,7 @@ latest_posts:
       <div class="kimlab-slide active">
         <img src="{{ '/assets/img/featured/paper1.png' | relative_url }}" alt="">
         <div class="kimlab-cap">
-          <span class="tag">FEATURED WORK</span>
+          <span class="tag">Featured work</span>
           <span class="ttl">Sub-stoichiometric zirconium oxide as a solution-processed dielectric for reconfigurable electronics</span><br>
           <span class="src"><em>Nature Electronics</em> 8, 461–473 (2025)</span>
         </div>
@@ -127,7 +127,7 @@ latest_posts:
       <div class="kimlab-slide">
         <img src="{{ '/assets/img/featured/paper2.png' | relative_url }}" alt="">
         <div class="kimlab-cap">
-          <span class="tag">COVER ARTICLE</span>
+          <span class="tag">Cover article</span>
           <span class="ttl">Orthogonal photopatterning of two-dimensional percolated network films for wafer-scale heterostructures</span><br>
           <span class="src"><em>Nature Electronics</em> — March 2025 cover</span>
         </div>
@@ -135,7 +135,7 @@ latest_posts:
       <div class="kimlab-slide">
         <img src="{{ '/assets/img/featured/paper3.png' | relative_url }}" alt="">
         <div class="kimlab-cap">
-          <span class="tag">FEATURED WORK</span>
+          <span class="tag">Featured work</span>
           <span class="ttl">Orthogonal photopatterning of two-dimensional percolated network films for wafer-scale heterostructures</span><br>
           <span class="src"><em>Nature Electronics</em> 8, 235–243 (2025)</span>
         </div>
@@ -143,7 +143,7 @@ latest_posts:
       <div class="kimlab-slide">
         <img src="{{ '/assets/img/featured/paper4.png' | relative_url }}" alt="">
         <div class="kimlab-cap">
-          <span class="tag">FEATURED WORK</span>
+          <span class="tag">Featured work</span>
           <span class="ttl">Wafer-scale transistor arrays fabricated using slot-die printing of molybdenum disulfide and sodium-embedded alumina</span><br>
           <span class="src"><em>Nature Electronics</em> 6, 443–450 (2023)</span>
         </div>
@@ -151,7 +151,7 @@ latest_posts:
       <div class="kimlab-slide">
         <img src="{{ '/assets/img/featured/paper5.png' | relative_url }}" alt="">
         <div class="kimlab-cap">
-          <span class="tag">COVER ARTICLE</span>
+          <span class="tag">Cover article</span>
           <span class="ttl">All-solution-processed van der Waals heterostructures for wafer-scale electronics</span><br>
           <span class="src"><em>Advanced Materials</em> — 2022 cover</span>
         </div>
