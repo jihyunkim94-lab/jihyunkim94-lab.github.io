@@ -31,13 +31,25 @@
   pointer-events: none;
 }
 .kimlab-slide.active { visibility: visible; opacity: 1; pointer-events: auto; }
+/* 논문 이미지 — 살짝 둥근 모서리 + 얇은 테두리선 + 아주 옅은 그림자
+   · 둥글기: border-radius (예전 값 6px / 더 둥글게 10px / 각지게 0)
+   · 테두리선: 흰 논문 페이지의 가장자리를 배경과 구분
+   · 그림자를 빼려면 box-shadow 의 두 번째 값(0 10px …)을 지우면 됨 */
 .kimlab-slide img {
   width: 100%;
   aspect-ratio: 1 / 1.386;
   object-fit: cover;
   object-position: top center;
-  border-radius: 0;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px var(--k-line),
+    0 10px 28px -14px rgba(0, 0, 0, 0.28);
   display: block;
+}
+html[data-theme="dark"] .kimlab-slide img {
+  box-shadow:
+    0 0 0 1px rgba(252, 252, 252, 0.12),
+    0 12px 32px -14px rgba(0, 0, 0, 0.7);
 }
 .kimlab-cap { font-size: 0.82rem; line-height: 1.45; margin-top: 0.75rem; color: var(--k-text); }
 .kimlab-cap .tag {
