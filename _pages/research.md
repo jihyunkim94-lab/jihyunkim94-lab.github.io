@@ -1,4 +1,3 @@
-html
 ---
 layout: page
 permalink: /research/
@@ -10,13 +9,13 @@ nav_order: 3
 {% raw %}
 <style>
 /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
-@import url("/assets/kimlab/kimlab.css?v=20261212");
+@import url("/assets/kimlab/kimlab.css?v=20261212b");
 
 /* ===== Research 전용 ===== */
 
 /* 장 제목 — 번호(01)는 작은 라벨로 위에, 제목은 가볍고 크게 */
 h2.rs-sec {
-  font-size: 1.4rem !important;
+  font-size: 1.5rem !important;
   font-weight: 500 !important;
   letter-spacing: -0.03em !important;
   line-height: 1.25 !important;
@@ -33,9 +32,9 @@ h2.rs-sec.first {
 }
 h2.rs-sec .num {
   display: block;
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
   color: var(--k-mute);
   margin: 0 0 0.55rem 0;
@@ -63,7 +62,7 @@ h2.rs-sec .num {
 
 /* 본문 */
 .rs-prose p {
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.75;
   margin: 0 0 1.1rem 0;
   color: var(--k-text);
@@ -81,7 +80,7 @@ h2.rs-sec .num {
 
 /* References */
 .rs-refnote {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   color: var(--k-mute);
   margin: -0.4rem 0 0.9rem 0;
@@ -89,7 +88,7 @@ h2.rs-sec .num {
 ol.rs-refs {
   margin: 0;
   padding-left: 1.6em;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   line-height: 1.65;
   color: var(--k-sub);
 }
@@ -103,9 +102,9 @@ ol.rs-refs .eq { font-size: 0.85em; vertical-align: super; line-height: 0; }
   .rs-fig img { max-width: 235px; max-height: 290px; }
 }
 @media (max-width: 700px) {
-  h2.rs-sec { font-size: 1.2rem !important; margin: 2.6rem 0 1rem 0 !important; }
-  .rs-prose p { font-size: 0.9rem; }
-  ol.rs-refs { font-size: 0.75rem; }
+  h2.rs-sec { font-size: 1.28rem !important; margin: 2.6rem 0 1rem 0 !important; }
+  .rs-prose p { font-size: 0.95rem; }
+  ol.rs-refs { font-size: 0.82rem; }
   .rs-fig { float: none; width: fit-content; max-width: 100%; margin: 0.5rem auto 1.4rem auto; }
   .rs-fig img { max-width: 100%; max-height: 250px; }
 }
