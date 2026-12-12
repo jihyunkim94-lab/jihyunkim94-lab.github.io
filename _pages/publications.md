@@ -62,6 +62,9 @@ nav_order: 4
   color: var(--k-sub);
 }
 
+/* 맨 위 범례 († 공동 제1저자 · * 교신저자) — Home 의 Selected publications 와 같은 모양 */
+.pub-note-top { margin: -1.4rem 0 1rem 0 !important; }
+
 /* 연도 라벨 사이 간격 */
 .publications h2.bibliography:first-child { margin-top: 0.4rem !important; }
 
@@ -74,6 +77,8 @@ nav_order: 4
   .publications ol.bibliography > li[data-num]::before { width: 1.6rem; font-size: 0.76rem; }
 }
 </style>
+
+<div class="pub-note pub-note-top">&dagger; These authors contributed equally. &nbsp;&nbsp;* Corresponding author.</div>
 
 <div class="publications">
 {% bibliography %}
