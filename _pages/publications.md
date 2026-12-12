@@ -39,11 +39,34 @@ nav_order: 4
 .publications .periodical + .periodical::first-letter { text-transform: uppercase; }  /* accepted → Accepted */
 .publications .periodical:empty { display: none; }
 
+/* 아주대 이후 논문 경계 — 해당 논문 아래 선 위에 작은 라벨
+   (경계 번호·문구는 아래 <script> 의 ERA_FROM / ERA_LABEL 에서 수정) */
+.publications ol.bibliography > li[data-era] {
+  border-bottom: 1px solid var(--k-line-strong);
+  padding-bottom: 1.5rem !important;
+}
+.publications ol.bibliography > li[data-era] + li { padding-top: 1.6rem !important; }
+.publications ol.bibliography > li[data-era]::after {
+  content: attr(data-era);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateY(50%);
+  padding: 0 0.65rem 0 0;
+  background: var(--global-bg-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+  color: var(--k-sub);
+}
+
 /* 연도 라벨 사이 간격 */
 .publications h2.bibliography:first-child { margin-top: 0.4rem !important; }
 
 @media (max-width: 700px) {
   .publications ol.bibliography > li { padding-left: 2.2rem !important; }
+  .publications ol.bibliography > li[data-era]::after { font-size: 0.74rem; }
   .publications ol.bibliography > li[data-num]::before { width: 1.6rem; font-size: 0.76rem; }
 }
 </style>
@@ -60,6 +83,12 @@ nav_order: 4
     var items = Array.prototype.slice.call(root.querySelectorAll("ol.bibliography > li"));
     var n = items.length;
     items.forEach(function (li, i) { li.setAttribute("data-num", n - i); });
+
+    // 아주대 이후 논문 경계: ERA_FROM 번 논문 아래에 라벨 표시
+    var ERA_FROM = 43;
+    var ERA_LABEL = "\u2191  Kim Lab \u00b7 Ajou University";
+    var first = root.querySelector('ol.bibliography > li[data-num="' + ERA_FROM + '"]');
+    if (first) first.setAttribute("data-era", ERA_LABEL);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
