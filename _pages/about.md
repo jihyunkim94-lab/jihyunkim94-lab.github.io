@@ -16,210 +16,85 @@ latest_posts:
   enabled: false
 ---
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
-/* ===== 탭 이동 시 전체 축 밀림 방지 ===== */
-html {
-  scrollbar-gutter: stable;
-  overflow-y: scroll;
-}
-body { overflow-x: clip; }
-body, p, li, td, th, .navbar, .navbar-brand, h1, h2, h3, h4, h5, h6,
-.kimlab-text, .kimlab-cap, .pub-note {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
-}
-h1, h2, h3, .navbar-brand { font-weight: 700 !important; letter-spacing: -0.02em; }
-body { font-weight: 400; letter-spacing: -0.005em; }
-/* 네비게이션 — 다른 페이지와 동일하게 통일 */
-.navbar .navbar-nav, .navbar ul { margin-left: 2rem !important; margin-right: auto !important; }
-.navbar .container, .navbar .container-fluid, .navbar > div { justify-content: flex-start !important; }
-/* 홈에서도 좌측 "Kim Lab" 브랜드가 항상 보이도록 */
-.navbar .navbar-brand, #navbar .navbar-brand {
-  visibility: visible !important;
-  opacity: 1 !important;
-  display: inline-block !important;
-  transform: none !important;
-  text-decoration: none;
-}
-/* ===== 소속 줄(subtitle) 강조 + 본문과의 간격 ===== */
-.post-header .desc, p.desc {
-  font-weight: 700 !important;
-  font-size: 0.95rem !important;
-  letter-spacing: -0.01em;
-  line-height: 1.5;
-  margin-bottom: 0 !important;
-}
-.post-header { margin-bottom: 2.1rem !important; }
+/* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
+@import url("/assets/kimlab/kimlab.css?v=20261212");
 
-/* ===== 공동 제1저자 범례 ===== */
-.pub-note {
-  font-size: 0.76rem;
-  line-height: 1.5;
-  margin: -0.3rem 0 1rem 0;
-}
+/* ===== Home 전용 ===== */
 
-/* ============================================================
-   글자 규격 통일 — Team / Research 탭과 동일하게
-   ============================================================ */
-.post-content h2, .news h2, .publications h2, main h2 {
-  font-size: 1.38rem !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.2 !important;
-  text-transform: capitalize;
-  margin: 2.6rem 0 1rem 0 !important;
-}
-.post-content h2 a, .news h2 a, .publications h2 a, main h2 a { color: inherit !important; }
-
+/* 소개 문단 */
 .kimlab-text p {
-  font-size: 0.92rem;
-  line-height: 1.65;
-  margin: 0 0 1rem 0;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  margin: 0 0 1.1rem 0;
+  color: var(--k-text);
 }
+.kimlab-text p strong { font-weight: 600; }
 
-/* ============================================================
-   News 표 정렬 — 날짜 칸 130px 고정 (News 탭과 동일 규격)
-   Bootstrap 의 기본 패딩을 걷어내 날짜가 왼쪽 여백에 딱 붙게 한다
-   ============================================================ */
-.news table { width: 100%; margin-bottom: 0 !important; }
-.news table th, .news table td, .news p, .news li {
-  font-size: 0.86rem !important;
-  line-height: 1.5 !important;
-  border: none !important;
-  vertical-align: top !important;
-}
-.news table th {
-  width: 130px !important;
-  font-weight: 600 !important;
-  white-space: nowrap;
-  padding: 0.25rem 0.9rem 0.25rem 0 !important;
-}
-.news table td {
-  padding: 0.25rem 0 !important;
-}
-
-/* 슬라이더 아래 섹션 겹침 방지 + News 와 다음 섹션 사이 여백 */
-.news, .publications, .post-list, h2 { clear: both; }
-.news {
-  padding-top: 1.2rem;
-  padding-bottom: 1.2rem;   /* 마진과 달리 합쳐지지 않아 간격이 확실히 확보된다 */
-}
-/* ===== Publications 항목 (A안: 배지 제거 + 왼쪽 정렬, 글씨 한 단계 축소) ===== */
-.publications .abbr { display: none !important; }
-.publications ol.bibliography { padding-left: 0 !important; margin-left: 0 !important; }
-.publications ol.bibliography > li {
-  list-style: none;
-  padding-left: 0 !important;
-  margin-bottom: 1.15rem;
-}
-.publications ol.bibliography > li .row { margin-left: 0 !important; margin-right: 0 !important; }
-.publications ol.bibliography > li .row > div:not(.abbr) {
-  flex: 1 1 auto !important;
-  max-width: 100% !important;
-  width: 100% !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-.publications .title {
-  font-size: 0.94rem !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.015em;
-  line-height: 1.4;
-}
-.publications .author,
-.publications .periodical {
-  font-size: 0.78rem !important;
-  line-height: 1.45;
-  font-weight: 400 !important;
-}
-.publications .author { margin-bottom: 0.15rem !important; }
-.publications .author em,
-.publications .author strong { font-weight: 600 !important; }
-/* ===== 라이트 모드: 색상 ===== */
-html[data-theme="light"] {
-  --global-theme-color: #651FFF;
-  --global-hover-color: #651FFF;
-  --global-text-color: #191919;
-  --global-divider-color: rgba(25, 25, 25, 0.12);
-  --global-bg-color: #FCFCFC;
-  background-color: #FCFCFC;
-}
-html[data-theme="light"] body { background-color: #FCFCFC; color: #191919; }
-html[data-theme="light"] .navbar .nav-link,
-html[data-theme="light"] .navbar .nav-item.active .nav-link,
-html[data-theme="light"] .navbar .dropdown-toggle,
-html[data-theme="light"] .navbar-brand { color: #191919 !important; }
-html[data-theme="light"] .navbar .nav-link:hover,
-html[data-theme="light"] .navbar .nav-item.active .nav-link:hover,
-html[data-theme="light"] .navbar .dropdown-toggle:hover,
-html[data-theme="light"] .navbar-brand:hover { color: #651FFF !important; }
-html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3,
-html[data-theme="light"] h4, html[data-theme="light"] h5, html[data-theme="light"] h6,
-html[data-theme="light"] .post-title,
-html[data-theme="light"] .news .date,
-html[data-theme="light"] .news table th { color: #191919 !important; }
-html[data-theme="light"] .news table td { color: #5A5A5A !important; }
-html[data-theme="light"] .post-header .desc,
-html[data-theme="light"] p.desc { color: #2E2E2E !important; }
-html[data-theme="light"] .kimlab-text p { color: #191919 !important; }
-html[data-theme="light"] .pub-note { color: #7A7A7A !important; }
-html[data-theme="light"] .abbr abbr, html[data-theme="light"] .abbr .badge,
-html[data-theme="light"] abbr.badge, html[data-theme="light"] .badge { color: #FCFCFC !important; }
-html[data-theme="light"] p a, html[data-theme="light"] li a,
-html[data-theme="light"] .news a { color: #651FFF !important; }
-html[data-theme="light"] .publications .title { color: #191919 !important; }
-html[data-theme="light"] .publications .author,
-html[data-theme="light"] .publications .periodical { color: #5A5A5A !important; }
-html[data-theme="light"] .publications .author a,
-html[data-theme="light"] .publications .author .more-authors { color: #5A5A5A !important; }
-html[data-theme="light"] .publications .author em,
-html[data-theme="light"] .publications .author strong { color: #651FFF !important; }
-/* ===== 다크 모드: 색상 ===== */
-html[data-theme="dark"] .post-header .desc,
-html[data-theme="dark"] p.desc { color: #D5D5D5 !important; }
-html[data-theme="dark"] .kimlab-text p { color: #FCFCFC !important; }
-html[data-theme="dark"] .pub-note { color: #8F8F8F !important; }
-html[data-theme="dark"] .news table th { color: #FCFCFC !important; }
-html[data-theme="dark"] .news table td { color: #B0B0B0 !important; }
-html[data-theme="dark"] .publications .title { color: #FCFCFC !important; }
-html[data-theme="dark"] .publications .author,
-html[data-theme="dark"] .publications .periodical { color: #B0B0B0 !important; }
-html[data-theme="dark"] .publications .author a,
-html[data-theme="dark"] .publications .author .more-authors { color: #B0B0B0 !important; }
-html[data-theme="dark"] .publications .author em,
-html[data-theme="dark"] .publications .author strong { color: #86CFDA !important; }
-
-/* ===== 슬라이더 =====
-   margin 첫 값(-120px)이 슬라이더 높이를 결정한다.
-   더 올리려면 -140px, 내리려면 -100px                          */
+/* 슬라이더 — margin 첫 값(-120px)이 높이를 결정 (더 올리려면 -140px) */
 .kimlab-intro::after { content: ""; display: block; clear: both; }
-.kimlab-slider { float: right; width: 300px; max-width: 100%; margin: -120px 0 1.5rem 2rem; }
-
+.kimlab-slider { float: right; width: 300px; max-width: 100%; margin: -120px 0 1.5rem 2.4rem; }
 .kimlab-slides { display: grid; }
 .kimlab-slide {
   grid-area: 1 / 1;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.45s ease;
   pointer-events: none;
 }
-.kimlab-slide.active {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
+.kimlab-slide.active { visibility: visible; opacity: 1; pointer-events: auto; }
+.kimlab-slide img {
+  width: 100%;
+  aspect-ratio: 1 / 1.386;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0;
+  display: block;
 }
+.kimlab-cap { font-size: 0.74rem; line-height: 1.45; margin-top: 0.75rem; color: var(--k-text); }
+.kimlab-cap .tag {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--k-mute);
+  margin-bottom: 0.3rem;
+}
+.kimlab-cap .ttl { font-weight: 500; }
+.kimlab-cap .src { color: var(--k-sub); }
 
-.kimlab-slide img { width: 100%; aspect-ratio: 1 / 1.386; object-fit: cover; object-position: top center; border-radius: 6px; display: block; }
-.kimlab-cap { font-size: 0.72rem; line-height: 1.35; margin-top: 0.5rem; }
-.kimlab-cap .tag { display: block; letter-spacing: 0.12em; font-size: 0.58rem; opacity: 0.55; margin-bottom: 2px; }
-.kimlab-cap .ttl { font-weight: 700; }
-.kimlab-cap .src { opacity: 0.7; }
-.kimlab-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
-.kimlab-btn { border: 1px solid rgba(128,128,128,0.35); background: transparent; color: inherit; border-radius: 4px; padding: 0 0.55rem; font-size: 0.95rem; line-height: 1.7; cursor: pointer; }
-.kimlab-dots { display: flex; gap: 0.3rem; }
-.kimlab-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(128,128,128,0.4); cursor: pointer; }
-.kimlab-dot.on { background: var(--global-theme-color); }
+/* 슬라이더 조작부 — 테두리 없는 화살표 + 얇은 막대 표시 */
+.kimlab-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--k-line);
+}
+.kimlab-btn {
+  border: none;
+  background: transparent;
+  color: var(--k-text);
+  padding: 0.1rem 0;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.kimlab-btn:hover { opacity: 0.45; }
+.kimlab-dots { display: flex; gap: 0.35rem; align-items: center; }
+.kimlab-dot {
+  width: 14px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--k-line-strong);
+  opacity: 0.3;
+  cursor: pointer;
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+.kimlab-dot.on { opacity: 1; width: 22px; }
 
-/* ===== 모바일 ① : 설명이 먼저, 논문 슬라이더가 그 다음 + 글자 규격 ===== */
+/* 모바일 — 소개 글 먼저, 슬라이더 다음 */
 @media (max-width: 768px) {
   .kimlab-intro { display: flex; flex-direction: column; }
   .kimlab-text { order: 1; }
@@ -228,24 +103,12 @@ html[data-theme="dark"] .publications .author strong { color: #86CFDA !important
     float: none;
     width: 100%;
     max-width: 320px;
-    margin: 1.6rem auto 0.5rem auto;
+    margin: 1.8rem auto 0.5rem auto;
   }
-  .post-header { margin-bottom: 1.5rem !important; }
-  .post-content h2, .news h2, .publications h2, main h2 {
-    font-size: 1.18rem !important;
-    margin: 2.1rem 0 0.85rem 0 !important;
-  }
-  .news { padding-bottom: 1rem; }
-  .kimlab-text p { font-size: 0.89rem; }
-  .news table th, .news table td, .news p, .news li { font-size: 0.8rem !important; }
-  .news table th { width: 108px !important; padding-right: 0.7rem !important; }
-  .publications .title { font-size: 0.9rem !important; }
-  .publications .author, .publications .periodical { font-size: 0.75rem !important; }
-  .pub-note { font-size: 0.73rem; }
+  .kimlab-text p { font-size: 0.9rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .kimlab-slide { transition: none; }
+  .kimlab-slide, .kimlab-dot { transition: none; }
 }
 </style>
 
@@ -295,11 +158,11 @@ html[data-theme="dark"] .publications .author strong { color: #86CFDA !important
       </div>
     </div>
     <div class="kimlab-nav">
-      <button class="kimlab-btn kimlab-prev" aria-label="previous">&#8249;</button>
+      <button class="kimlab-btn kimlab-prev" aria-label="previous">&larr;</button>
       <div class="kimlab-dots">
         <span class="kimlab-dot on"></span><span class="kimlab-dot"></span><span class="kimlab-dot"></span><span class="kimlab-dot"></span><span class="kimlab-dot"></span>
       </div>
-      <button class="kimlab-btn kimlab-next" aria-label="next">&#8250;</button>
+      <button class="kimlab-btn kimlab-next" aria-label="next">&rarr;</button>
     </div>
   </div>
 
