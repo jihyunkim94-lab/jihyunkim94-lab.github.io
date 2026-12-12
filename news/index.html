@@ -6,7 +6,7 @@
     initTheme();
   </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Kim Lab </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">Home </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">Team </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">Research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">Publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/news/">News <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/photos/">Photos </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">News</h1> <p class="post-description">Updates from Kim Lab</p> </header> <article> <style>
 /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
-@import url("/assets/kimlab/kimlab.css?v=20261212");
+@import url("/assets/kimlab/kimlab.css?v=20261212b");
 
 /* ===== News 전용 — 연도 라벨(.nw-year) 스타일은 공통 파일에서 ===== */
 .nw-list { margin-top: 0; }
@@ -17,17 +17,15 @@
   gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--k-line);
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   line-height: 1.6;
 }
 .nw-row .when {
-  flex: 0 0 130px;
+  flex: 0 0 140px;
   white-space: nowrap;
-  padding-top: 0.15rem;
-  font-size: 0.66rem;
+  padding-top: 0.08rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
   color: var(--k-sub);
 }
@@ -39,10 +37,10 @@
   word-break: break-word;
 }
 .nw-row .what p { margin: 0; }
-.nw-empty { font-size: 0.88rem; color: var(--k-mute); margin-top: 1rem; }
+.nw-empty { font-size: 0.95rem; color: var(--k-mute); margin-top: 1rem; }
 @media (max-width: 700px) {
-  .nw-row { flex-direction: column; gap: 0.25rem; padding: 0.75rem 0; font-size: 0.86rem; }
-  .nw-row .when { flex: none; padding-top: 0; font-size: 0.62rem; }
+  .nw-row { flex-direction: column; gap: 0.25rem; padding: 0.75rem 0; font-size: 0.94rem; }
+  .nw-row .when { flex: none; padding-top: 0; font-size: 0.82rem; }
 }
 </style> <div class="nw-list"> <div class="nw-year">2026</div> <div class="nw-row"> <div class="when">Sep 01, 2026</div> <div class="what"> Kim Lab officially opens at Ajou University. We are recruiting graduate students and undergraduate interns! </div> </div> </div> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Jihyun Kim. Kim Lab · Department of Intelligence Semiconductor Engineering, Ajou University </div> </footer> <script>
   window.alFolio = {
