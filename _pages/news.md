@@ -8,7 +8,7 @@ nav_order: 5
 ---
 <style>
 /* 사이트 공통 디자인 (assets/kimlab/kimlab.css) — 반드시 이 블록의 첫 줄 */
-@import url("/assets/kimlab/kimlab.css?v=20261212");
+@import url("/assets/kimlab/kimlab.css?v=20261212b");
 
 /* ===== News 전용 — 연도 라벨(.nw-year) 스타일은 공통 파일에서 ===== */
 .nw-list { margin-top: 0; }
@@ -19,17 +19,15 @@ nav_order: 5
   gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--k-line);
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   line-height: 1.6;
 }
 .nw-row .when {
-  flex: 0 0 130px;
+  flex: 0 0 140px;
   white-space: nowrap;
-  padding-top: 0.15rem;
-  font-size: 0.66rem;
+  padding-top: 0.08rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
   color: var(--k-sub);
 }
@@ -41,10 +39,10 @@ nav_order: 5
   word-break: break-word;
 }
 .nw-row .what p { margin: 0; }
-.nw-empty { font-size: 0.88rem; color: var(--k-mute); margin-top: 1rem; }
+.nw-empty { font-size: 0.95rem; color: var(--k-mute); margin-top: 1rem; }
 @media (max-width: 700px) {
-  .nw-row { flex-direction: column; gap: 0.25rem; padding: 0.75rem 0; font-size: 0.86rem; }
-  .nw-row .when { flex: none; padding-top: 0; font-size: 0.62rem; }
+  .nw-row { flex-direction: column; gap: 0.25rem; padding: 0.75rem 0; font-size: 0.94rem; }
+  .nw-row .when { flex: none; padding-top: 0; font-size: 0.82rem; }
 }
 </style>
 
