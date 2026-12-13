@@ -41,17 +41,27 @@ h2.rs-sec .num {
   margin: 0 0 0.55rem 0;
 }
 
-/* 섹션 그림 — 본문 첫 줄에 맞춰 오른쪽. 각진 모서리
-   더 키우려면 두 값을 같은 비율로 (예: 320px / 390px)      */
+/* 섹션 그림 — 본문 첫 줄에 맞춰 오른쪽
+   Home 논문 이미지와 같은 처리: 둥근 모서리 + 얇은 테두리선 + 아주 옅은 그림자
+   · 둥글기: border-radius (더 둥글게 10px / 각지게 0)
+   · 크기를 키우려면 두 값을 같은 비율로 (예: 320px / 390px)      */
 .rs-fig {
   float: right;
   width: fit-content;
   max-width: 280px;
   margin: 0.3rem 0 1.2rem 2rem;
-  border-radius: 0;
+  border-radius: 8px;
   overflow: hidden;
   line-height: 0;
   background-color: #FFFFFF;
+  box-shadow:
+    0 0 0 1px var(--k-line),
+    0 10px 28px -14px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .rs-fig {
+  box-shadow:
+    0 0 0 1px rgba(252, 252, 252, 0.12),
+    0 12px 32px -14px rgba(0, 0, 0, 0.7);
 }
 .rs-fig img {
   display: block;
