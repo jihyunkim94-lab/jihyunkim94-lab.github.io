@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>반도체공학2 기말고사 성적조회</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f5f1;--surface:#fff;--fg:#16201c;--muted:#5f6b66;--line:#d9ded9;--accent:#0f766e;--accent-soft:#e2f1ee;--warn:#b4530a;--warn-soft:#fbeee2;--font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1412;--surface:#171d1a;--fg:#e8ece9;--muted:#9aa6a0;--line:#2a332e;--accent:#4fc3b5;--accent-soft:#15302b;--warn:#f0a365;--warn-soft:#3a2616;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;padding:28px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:22px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%}
+#sid{font-family:var(--font-mono);letter-spacing:.04em}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;font-size:15px;padding:12px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer;margin-top:4px}
+button[disabled]{opacity:.6;cursor:progress}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+.msg{margin:0;padding:12px 14px;border-radius:8px;font-size:14px;background:var(--warn-soft);color:var(--warn)}
+.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.who strong{font-size:17px}
+.who span{font-family:var(--font-mono);color:var(--muted);font-size:14px}
+.total{display:flex;align-items:baseline;gap:8px;margin:14px 0 18px}
+.total .num{font-family:var(--font-mono);font-size:56px;font-weight:500;line-height:1;color:var(--accent)}
+.total .den{font-family:var(--font-mono);color:var(--muted);font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500;color:var(--muted);font-size:12.5px}
+.n{text-align:right;font-family:var(--font-mono);white-space:nowrap}
+td.bar{width:30%}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:3px}
+h2{font-size:14px;font-weight:600;margin:0 0 12px}
+h2 span{font-weight:400;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stat{background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-family:var(--font-mono);font-size:18px;font-weight:500}
+footer{font-size:12.5px;color:var(--muted);line-height:1.6}
+footer p{margin:0 0 4px}
+@media (max-width:480px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">2026학년도 2학기 · C077-2</div>
+<h1>반도체공학2 기말고사 성적조회</h1>
+<p>시험일 2026. 12. 16. · 담당 김지현 · 학번과 이름을 입력하면 본인 점수만 표시됩니다.</p>
+</header>
+<section class="card">
+<form id="f" autocomplete="off">
+<label for="sid">학번
+<input id="sid" name="sid" inputmode="numeric" pattern="[0-9]*" placeholder="예: 202220000" required>
+</label>
+<label for="name">이름
+<input id="name" name="name" placeholder="학적부 이름 (예: 홍길동)" required>
+</label>
+<button id="go" type="submit">점수 조회</button>
+<p class="hint">점수는 이 페이지 안에서만 복호화되며 어디에도 전송되지 않습니다. 다른 학생의 점수는 조회할 수 없습니다.</p>
+</form>
+</section>
+<p id="msg" class="msg" hidden></p>
+<section id="res" class="card" hidden>
+<div class="who"><strong id="r-name"></strong><span id="r-sid"></span></div>
+<div class="total"><span class="num" id="r-total">0</span><span class="den">/ 100</span></div>
+<table aria-label="파트별 점수">
+<thead><tr><th>파트</th><th>문항 · 배점</th><th class="n">득점</th><th></th></tr></thead>
+<tbody id="r-parts"></tbody>
+</table>
+</section>
+<section class="card">
+<h2>전체 통계 <span>(응시 67명, 100점 만점)</span></h2>
+<div class="grid">
+<div class="stat"><div class="k">평균</div><div class="v">63.2</div></div>
+<div class="stat"><div class="k">표준편차</div><div class="v">27.1</div></div>
+<div class="stat"><div class="k">중앙값</div><div class="v">67</div></div>
+<div class="stat"><div class="k">최고</div><div class="v">100</div></div>
+<div class="stat"><div class="k">최저</div><div class="v">0</div></div>
+</div>
+</section>
+<footer>
+<p>배점 — 1번 파트 50점 (1~5번 2점×5, 6~13번 5점×8) · 2번 파트 50점 (14번 17점, 15번 17점, 16번 16점)</p>
+<p>이름은 띄어쓰기·대소문자와 무관하게 인식됩니다. 조회가 안 되면 학번 9자리와 학적부상 이름을 다시 확인해 주세요.</p>
+</footer>
+</main>
+<script>
+(function () {
+  var DATA = {prefix: "ajou-se2-2026-2-final|", salt: "4c8d3b881ea9d7920a406761ea1a20a9", iter: 600000, rec: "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"};
+  var PARTS = [["1번 파트", "1~13번 · 50점", 50], ["14번", "Square law · 17점", 17], ["15번", "대기 전력 · 17점", 17], ["16번", "DIBL · 16점", 16]];
+  var enc = new TextEncoder();
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("f"), msg = $("msg"), res = $("res"), go = $("go");
+  var raw = Uint8Array.from(atob(DATA.rec), function (c) { return c.charCodeAt(0); });
+
+  function hex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(2 * i, 2), 16); return a; }
+  function cat(a, b) { var o = new Uint8Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; }
+  async function sha(label, m) { return new Uint8Array(await crypto.subtle.digest("SHA-256", cat(enc.encode(label), m))); }
+  function normName(s) { return Array.from(s.normalize("NFC")).filter(function (ch) { return ch.trim() !== ""; }).join("").toUpperCase(); }
+  function show(el, on) { el.hidden = !on; }
+  function fail(text) { msg.textContent = text; show(msg, true); show(res, false); }
+
+  async function lookup(sid, name) {
+    var base = await crypto.subtle.importKey("raw", enc.encode(sid + "|" + name), "PBKDF2", false, ["deriveBits"]);
+    var master = new Uint8Array(await crypto.subtle.deriveBits(
+      {name: "PBKDF2", hash: "SHA-256", salt: cat(enc.encode(DATA.prefix), hex(DATA.salt)), iterations: DATA.iter}, base, 256));
+    var id = (await sha("id", master)).slice(0, 8), iv = (await sha("iv", master)).slice(0, 12);
+    for (var o = 0; o < raw.length; o += 28) {
+      var hit = true;
+      for (var j = 0; j < 8; j++) if (raw[o + j] !== id[j]) { hit = false; break; }
+      if (!hit) continue;
+      var key = await crypto.subtle.importKey("raw", await sha("key", master), "AES-GCM", false, ["decrypt"]);
+      var pt = new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: iv, additionalData: id}, key, raw.slice(o + 8, o + 28)));
+      return [pt[0], pt[1] / 2, pt[2], pt[3]];
+    }
+    return null;
+  }
+
+  function render(sid, shown, v) {
+    $("r-name").textContent = shown;
+    $("r-sid").textContent = sid;
+    $("r-total").textContent = v[0] + v[1] + v[2] + v[3];
+    $("r-parts").innerHTML = PARTS.map(function (p, i) {
+      var pct = Math.round(v[i] / p[2] * 100);
+      return "<tr><td>" + p[0] + "</td><td>" + p[1] + "</td><td class=\"n\">" + v[i] + " / " + p[2] + "</td>" +
+             "<td class=\"bar\"><div class=\"track\"><div class=\"fill\" style=\"width:" + pct + "%\"></div></div></td></tr>";
+    }).join("");
+    show(msg, false); show(res, true);
+    res.scrollIntoView({behavior: "smooth", block: "start"});
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var sid = $("sid").value.replace(/[^0-9]/g, "");
+    var shown = $("name").value.trim();
+    var name = normName(shown);
+    if (sid.length !== 9) return fail("학번은 숫자 9자리입니다. 다시 확인해 주세요.");
+    if (!name) return fail("이름을 입력해 주세요.");
+    if (!window.crypto || !crypto.subtle) return fail("이 브라우저에서는 조회할 수 없습니다. Chrome, Safari, Edge 최신 버전으로 접속해 주세요.");
+    go.disabled = true; go.textContent = "확인 중…";
+    try {
+      var v = await lookup(sid, name);
+      if (!v) fail("일치하는 학생이 없습니다. 학번과 학적부상 이름을 다시 확인해 주세요.");
+      else render(sid, shown, v);
+    } catch (err) {
+      fail("조회 중 오류가 났습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.");
+    } finally {
+      go.disabled = false; go.textContent = "점수 조회";
+    }
+  });
+})();
+</script>
+</body>
+</html>
